@@ -6,8 +6,6 @@
   var mark = "yeezy";
   var kerning = 400;
   var weight = 400;
-  var auto = { kerning: true, weight: true };
-  var playing = true;
   var board = document.getElementById("board");
   var specimen = document.getElementById("specimen");
   var kerningTrack = document.getElementById("kerning");
@@ -66,12 +64,6 @@
     document.getElementById("weight-value").textContent = String(Math.round(weight));
   }
 
-  function stopAuto() {
-    playing = false;
-    auto.kerning = false;
-    auto.weight = false;
-  }
-
   function fromPointer(track, event) {
     var rect = track.getBoundingClientRect();
     var ratio = rect.width ? (event.clientX - rect.left) / rect.width : 0;
@@ -79,7 +71,6 @@
   }
 
   function drag(track, key, event) {
-    stopAuto();
     if (key === "kerning") kerning = fromPointer(track, event);
     else weight = fromPointer(track, event);
     paint();
@@ -100,7 +91,6 @@
       var step = event.shiftKey ? 50 : 10;
       if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
       event.preventDefault();
-      stopAuto();
       var next = (key === "kerning" ? kerning : weight) + (event.key === "ArrowRight" ? step : -step);
       if (key === "kerning") kerning = clamp(next);
       else weight = clamp(next);
@@ -146,22 +136,4 @@
     window.visualViewport.addEventListener("resize", fit);
     window.visualViewport.addEventListener("scroll", fit);
   }
-
-  var started = performance.now();
-  var lastFrame = 0;
-  function tick(now) {
-    lastFrame = now;
-    var t = (now - started) / 1000;
-    if (auto.weight) weight = clamp(450 + Math.sin(t * Math.PI * 2 / 5.2) * 350);
-    if (auto.kerning) kerning = clamp(400 + Math.sin(t * Math.PI * 2 / 7.4 + 1.2) * 280);
-    if (playing) paint();
-  }
-  function loop(now) {
-    tick(now);
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
-  setInterval(function () {
-    if (performance.now() - lastFrame > 80) tick(performance.now());
-  }, 50);
 })();
