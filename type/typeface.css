@@ -39,6 +39,7 @@ body { min-width: 100%; }
 .nav a, .nav span { color: var(--muted); }
 .nav .is-current { color: var(--ink); }
 .terrain { position: absolute; right: 25px; top: 28px; width: 169px; height: 4px; color: var(--ink); }
+html[data-theme="dark"] .terrain { filter: invert(1); }
 .band { position: absolute; left: calc(50% - 50vw); width: 100vw; background: var(--soft); }
 .sample { margin: 0; position: absolute; color: var(--ink); white-space: pre-wrap; }
 [data-cut="round"] .sample, .editor[data-cut="round"] { font-family: "YZY Round", monospace; }
