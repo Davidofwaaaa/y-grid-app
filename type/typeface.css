@@ -91,7 +91,8 @@ html[data-theme="dark"] .glyph-label, html[data-theme="dark"] .code { color: #dd
 #overview { left: 0; top: 0; }
 #sizes[data-cut="round"] .rest-sharp { font-family: "YZY Sharp", monospace; }
 #sizes[data-cut="round"] .rest-round { font-family: "YZY Round", monospace; }
-.cell b.is-space { font-family: "YZY Mono UI", monospace; font-size: 11.7px; letter-spacing: 0.98px; padding-top: 28px; color: #454b4c; }
+.cell b.is-space { height: 64px; padding-top: 26px; font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-weight: 500; font-size: 11.706px; line-height: 14px; letter-spacing: 0.9755px; color: #454b4c; }
+html[data-theme="dark"] .cell b.is-space { color: #ddd; }
 .sizes .tag { position: absolute; margin: 0; font-family: "YZY Round", monospace; font-size: 10px; letter-spacing: -0.6px; color: #4a4a4a; }
 .sizes .block { position: absolute; margin: 0; color: #0b0b0b; letter-spacing: -1.3px; white-space: pre; }
 html[data-theme="dark"] .sizes .block { color: #fff; }
