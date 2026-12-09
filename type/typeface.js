@@ -126,9 +126,42 @@
     caret.style.left = (editor.offsetLeft + left + 6) + "px";
     caret.style.top = (editor.offsetTop + top + height / 2 - 71) + "px";
   }
+  var limit = "JUNE 8, 1977".length;
+  function editorText() {
+    return (editor.textContent || "").replace(/\n/g, "");
+  }
+  function selectedCount() {
+    var sel = window.getSelection();
+    if (!sel || !sel.rangeCount || !editor.contains(sel.anchorNode)) return 0;
+    return sel.toString().replace(/\n/g, "").length;
+  }
+  function putCaretAtEnd() {
+    var range = document.createRange();
+    range.selectNodeContents(editor);
+    range.collapse(false);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+  editor.addEventListener("beforeinput", function (event) {
+    if (event.inputType === "insertParagraph" || event.inputType === "insertLineBreak") {
+      event.preventDefault();
+      return;
+    }
+    if (event.inputType.indexOf("insert") !== 0) return;
+    var room = limit - (editorText().length - selectedCount());
+    if (room <= 0) event.preventDefault();
+  });
+  editor.addEventListener("input", function () {
+    var text = editorText();
+    if (text.length > limit || text !== editor.textContent) {
+      editor.textContent = text.slice(0, limit);
+      putCaretAtEnd();
+    }
+    placeCaret();
+  });
   editor.addEventListener("keyup", placeCaret);
   editor.addEventListener("mouseup", placeCaret);
-  editor.addEventListener("input", placeCaret);
   editor.addEventListener("focus", placeCaret);
   document.addEventListener("selectionchange", function () {
     if (document.activeElement === editor) placeCaret();

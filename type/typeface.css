@@ -64,8 +64,8 @@ html[data-theme="dark"] .terrain { filter: invert(1); }
 .space.on-dark { color: #fff; }
 .editor-box { position: absolute; left: 25px; top: 900px; width: 1678px; height: 331px; background: var(--panel); border-radius: 7px; }
 .editor {
-  position: absolute; left: 330px; top: 178px; width: max-content; margin: 0;
-  font-size: 82.824px; line-height: 1.05; color: var(--panel-ink); text-transform: uppercase;
+  position: absolute; left: 284.94px; top: 182px; width: max-content; max-width: 1144px; margin: 0;
+  font-size: 100.693px; line-height: 1.05; color: var(--panel-ink); text-transform: uppercase;
   outline: none; caret-color: transparent; min-height: 1.05em; white-space: pre; overflow: visible;
 }
 .caret {
