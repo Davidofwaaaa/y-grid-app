@@ -1,6 +1,6 @@
 @font-face {
   font-family: "YZY Mono";
-  src: url("fonts/YZYMonoVF.ttf") format("truetype");
+  src: url("fonts/YZYMonoVFVF.ttf") format("truetype");
   font-weight: 100 800;
   font-style: normal;
   font-display: block;
@@ -57,21 +57,17 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 .board {
   position: absolute;
-  left: 0;
-  top: 0;
-  width: 1728px;
-  height: 1117px;
+  inset: 0;
   overflow: hidden;
   background: var(--bg);
   color: var(--ink);
-  transform-origin: 0 0;
 }
 
 .bar {
   position: absolute;
   left: 0;
+  right: 0;
   top: 0;
-  width: 1728px;
   height: 59px;
   background: var(--header);
 }
@@ -110,9 +106,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 .nav {
   position: absolute;
-  left: 730px;
+  left: 50%;
   top: 22px;
   width: 268px;
+  margin-left: -134px;
   display: flex;
   justify-content: space-between;
   font-family: "YZY Mono UI", ui-monospace, monospace;
@@ -127,7 +124,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 .terrain {
   position: absolute;
-  left: 1534px;
+  right: 25px;
   top: 28px;
   width: 169px;
   height: 4px;
@@ -137,10 +134,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 .pills {
   position: absolute;
-  left: 704px;
+  left: 50%;
   top: 103px;
   display: flex;
   gap: 19px;
+  transform: translateX(-50%);
 }
 
 .pills button {
@@ -170,32 +168,37 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   position: absolute;
   left: 0;
   right: 0;
-  top: 421px;
-  height: 207px;
+  top: 125px;
+  bottom: 80px;
   margin: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
 }
 
-.specimen span {
+.word {
+  grid-area: 1 / 1;
   font-family: "YZY Mono", ui-monospace, monospace;
   font-size: 137.564px;
-  line-height: 206.346px;
+  line-height: 1.5;
   font-weight: 400;
   text-transform: uppercase;
   white-space: pre;
+  opacity: 0;
+  transition: opacity 200ms linear;
 }
+
+.word.is-on { opacity: 1; }
 
 .controls {
   position: absolute;
-  left: 468px;
-  top: 1058px;
-  width: 793px;
+  left: 50%;
+  bottom: 44px;
+  width: min(793px, calc(100% - 48px));
   height: 15px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  transform: translateX(-50%);
 }
 
 .slider {
@@ -220,6 +223,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .track {
   position: relative;
   width: 261px;
+  max-width: 261px;
+  flex: 1 1 80px;
   height: 15px;
   cursor: pointer;
   touch-action: none;

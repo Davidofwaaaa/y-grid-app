@@ -7,6 +7,7 @@
   var kerning = 400;
   var weight = 400;
   var auto = { kerning: true, weight: true };
+  var playing = true;
   var board = document.getElementById("board");
   var specimen = document.getElementById("specimen");
   var kerningTrack = document.getElementById("kerning");
@@ -20,33 +21,55 @@
 
   function fit() {
     var size = viewSize();
-    var scale = Math.min(size.width / 1728, size.height / 1117);
     var view = document.querySelector(".viewport");
     view.style.left = size.left + "px";
     view.style.top = size.top + "px";
     view.style.width = size.width + "px";
     view.style.height = size.height + "px";
-    board.style.transform = "scale(" + scale + ")";
-    board.style.left = ((size.width - 1728 * scale) / 2) + "px";
-    board.style.top = ((size.height - 1117 * scale) / 2) + "px";
+    fitType();
   }
 
   function clamp(value) {
     return Math.max(MIN, Math.min(MAX, value));
   }
 
-  function paint() {
+  function words() {
+    return [].slice.call(specimen.querySelectorAll(".word"));
+  }
+
+  function styleWord(word, spacing, size) {
+    word.style.fontSize = size + "px";
+    word.style.fontVariationSettings = '"wght" ' + weight;
+    word.style.letterSpacing = spacing + "px";
+    word.style.marginRight = (-spacing) + "px";
+  }
+
+  function fitType() {
     var spacing = (kerning / 400) * TRACK;
-    specimen.textContent = marks[mark];
-    specimen.style.fontVariationSettings = '"wght" ' + weight;
-    specimen.style.letterSpacing = spacing + "px";
-    specimen.style.marginRight = (-spacing) + "px";
+    var size = 137.564;
+    words().forEach(function (word) { styleWord(word, spacing, size); });
+    var shown = specimen.querySelector(".word.is-on");
+    var available = board.clientWidth - 48;
+    if (shown && shown.offsetWidth > available && shown.offsetWidth > 0) {
+      var scale = available / shown.offsetWidth;
+      words().forEach(function (word) { styleWord(word, spacing * scale, size * scale); });
+    }
+  }
+
+  function paint() {
+    fitType();
     kerningTrack.querySelector(".thumb").style.left = ((kerning - MIN) / (MAX - MIN) * 100) + "%";
     weightTrack.querySelector(".thumb").style.left = ((weight - MIN) / (MAX - MIN) * 100) + "%";
     kerningTrack.setAttribute("aria-valuenow", String(Math.round(kerning)));
     weightTrack.setAttribute("aria-valuenow", String(Math.round(weight)));
     document.getElementById("kerning-value").textContent = String(Math.round(kerning));
     document.getElementById("weight-value").textContent = String(Math.round(weight));
+  }
+
+  function stopAuto() {
+    playing = false;
+    auto.kerning = false;
+    auto.weight = false;
   }
 
   function fromPointer(track, event) {
@@ -56,7 +79,7 @@
   }
 
   function drag(track, key, event) {
-    auto[key] = false;
+    stopAuto();
     if (key === "kerning") kerning = fromPointer(track, event);
     else weight = fromPointer(track, event);
     paint();
@@ -77,7 +100,7 @@
       var step = event.shiftKey ? 50 : 10;
       if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
       event.preventDefault();
-      auto[key] = false;
+      stopAuto();
       var next = (key === "kerning" ? kerning : weight) + (event.key === "ArrowRight" ? step : -step);
       if (key === "kerning") kerning = clamp(next);
       else weight = clamp(next);
@@ -87,11 +110,17 @@
 
   document.querySelectorAll(".pills button").forEach(function (button) {
     button.addEventListener("click", function () {
+      if (button.dataset.mark === mark) return;
       mark = button.dataset.mark;
       document.querySelectorAll(".pills button").forEach(function (item) {
         item.classList.toggle("is-on", item === button);
       });
-      paint();
+      var shown = specimen.querySelector(".word.is-on");
+      var next = specimen.querySelector(".word:not(.is-on)");
+      next.textContent = marks[mark];
+      styleWord(next, parseFloat(shown.style.letterSpacing), parseFloat(shown.style.fontSize));
+      next.classList.add("is-on");
+      shown.classList.remove("is-on");
     });
   });
 
@@ -125,7 +154,7 @@
     var t = (now - started) / 1000;
     if (auto.weight) weight = clamp(450 + Math.sin(t * Math.PI * 2 / 5.2) * 350);
     if (auto.kerning) kerning = clamp(400 + Math.sin(t * Math.PI * 2 / 7.4 + 1.2) * 280);
-    if (auto.weight || auto.kerning) paint();
+    if (playing) paint();
   }
   function loop(now) {
     tick(now);
