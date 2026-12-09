@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>YZY - TYPE SYSTEM</title>
+  <link rel="stylesheet" href="type.css?v=2">
+</head>
+<body>
+  <div class="viewport">
+    <div class="board" id="board">
+      <header class="bar">
+        <p class="title">YZY - type system</p>
+        <div class="themes" role="group" aria-label="Color">
+          <button type="button" class="theme" data-theme="light" aria-label="Light"></button>
+          <button type="button" class="theme is-dark" data-theme="dark" aria-label="Dark"></button>
+        </div>
+        <nav class="nav" aria-label="Pages">
+          <span>Typeface</span>
+          <span class="is-current" aria-current="page">Wordmark</span>
+          <span>Examples</span>
+        </nav>
+        <img class="terrain" src="assets/terrain.svg" alt="TERRAIN">
+      </header>
+      <div class="pills" role="group" aria-label="Wordmark">
+        <button type="button" data-mark="yeezy" class="is-on">YEEZY</button>
+        <button type="button" data-mark="yzy">YZY</button>
+        <button type="button" data-mark="yy" aria-label="Y Y"><span>Y</span><span class="gap">Z</span><span>Y</span></button>
+      </div>
+      <p class="specimen"><span id="specimen">YEEZY</span></p>
+      <div class="controls">
+        <div class="slider">
+          <span class="name">Kerning</span>
+          <div class="track" id="kerning" role="slider" tabindex="0" aria-label="Kerning" aria-valuemin="100" aria-valuemax="800" aria-valuenow="400">
+            <i class="thumb"></i>
+          </div>
+          <span class="value" id="kerning-value">400</span>
+        </div>
+        <div class="slider">
+          <span class="name">Weight</span>
+          <div class="track" id="weight" role="slider" tabindex="0" aria-label="Weight" aria-valuemin="100" aria-valuemax="800" aria-valuenow="400">
+            <i class="thumb"></i>
+          </div>
+          <span class="value" id="weight-value">400</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="type.js?v=3"></script>
+</body>
+</html>
