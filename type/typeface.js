@@ -171,8 +171,10 @@
 
   document.querySelectorAll(".theme").forEach(function (button) {
     button.addEventListener("click", function () {
-      document.documentElement.setAttribute("data-theme", button.dataset.theme);
-      try { localStorage.setItem("yzy-type-theme", button.dataset.theme); } catch (err) {}
+      var current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      var theme = button.classList.contains("is-dark") ? (current === "light" ? "dark" : "light") : "light";
+      document.documentElement.setAttribute("data-theme", theme);
+      try { localStorage.setItem("yzy-type-theme", theme); } catch (err) {}
     });
   });
   try {
