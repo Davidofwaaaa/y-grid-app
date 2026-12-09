@@ -31,14 +31,4 @@
     });
     paintColumn(col);
   });
-
-  root.querySelectorAll(".modes button").forEach(function (button) {
-    button.addEventListener("click", function () {
-      var build = button.dataset.mode === "construction";
-      root.classList.toggle("is-build", build);
-      root.querySelectorAll(".modes button").forEach(function (item) {
-        item.classList.toggle("is-on", item === button);
-      });
-    });
-  });
 })();

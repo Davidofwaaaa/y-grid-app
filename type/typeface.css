@@ -107,37 +107,12 @@ html[data-theme="dark"] .cell b.is-space { color: #ddd; }
 .sizes .tag { position: absolute; margin: 0; font-family: "YZY Round", monospace; font-size: 10px; letter-spacing: -0.6px; color: #4a4a4a; }
 .sizes .block { position: absolute; margin: 0; color: #0b0b0b; letter-spacing: -1.3px; white-space: pre; }
 html[data-theme="dark"] .sizes .block { color: #fff; }
-.modes { position: absolute; left: 0; right: 0; display: flex; justify-content: center; gap: 30px; }
-.modes button { border: 0; background: transparent; display: flex; align-items: center; gap: 11px; padding: 0; font-family: "YZY Mono UI", monospace; font-size: 10px; line-height: 1; letter-spacing: -0.6px; text-transform: uppercase; color: rgba(0, 0, 0, 0.3); cursor: pointer; }
-.modes button.is-on { color: #4a4a4a; }
-.modes button svg { display: block; flex: none; }
-.modes button.is-on svg { color: #111; }
-html[data-theme="dark"] .modes button { color: rgba(255, 255, 255, 0.3); }
-html[data-theme="dark"] .modes button.is-on { color: #d0d0d0; }
-html[data-theme="dark"] .modes button.is-on svg { color: #fff; }
 .lstage { position: absolute; width: 460px; height: 560px; }
 .glyph {
   position: absolute; top: 9616px; left: 298px; margin: 0;
   font-size: 467.115px; line-height: 601.575px; color: var(--ink);
   white-space: nowrap; user-select: none; pointer-events: none;
 }
-.letter-styles.is-build .glyph { visibility: hidden; }
-.diagram { display: none; position: absolute; left: 223px; top: 9302px; width: 1296px; height: 980px; pointer-events: none; }
-.letter-styles.is-build .diagram { display: block; }
-.dletter { position: absolute; margin: 0; font-size: 467.115px; line-height: 601.575px; color: #e5e5e5; }
-.dletter.is-z { color: rgba(0, 0, 0, 0.1); }
-.stroke { position: absolute; display: block; max-width: none; }
-.dot { position: absolute; display: block; max-width: none; }
-.sq { position: absolute; width: 14px; height: 14px; box-sizing: border-box; background: #d9d9d9; border: 0.25px dashed #000; }
-.wlab { position: absolute; margin: 0; font-family: "YZY Mono UI", monospace; font-size: 10px; line-height: 15px; text-transform: uppercase; color: #000; }
-.wline { position: absolute; display: block; }
-.wthumb { position: absolute; width: 9px; height: 9px; box-sizing: border-box; background: #000; border: 1px solid #000; }
-html[data-theme="dark"] .diagram .stroke,
-html[data-theme="dark"] .diagram .dot,
-html[data-theme="dark"] .diagram .sq,
-html[data-theme="dark"] .diagram .wlab,
-html[data-theme="dark"] .diagram .wline,
-html[data-theme="dark"] .diagram .wthumb { filter: invert(1); }
 .lfollow { position: absolute; margin: 0; transform-origin: center top; }
 .lfollow.body { font-family: "YZY Mono UI", monospace; }
 .lcuts { position: absolute; display: flex; gap: 20px; z-index: 2; }
