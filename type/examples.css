@@ -1,0 +1,53 @@
+@font-face { font-family: "YZY Mono UI"; src: url("fonts/YZYMono-Forma.otf") format("opentype"); font-display: block; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); overflow-x: hidden; scrollbar-width: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+html {
+  --bg: #fff;
+  --ink: #000;
+  --header: #f6f6f6;
+  --muted: rgba(0, 0, 0, 0.3);
+}
+html[data-theme="dark"] {
+  --bg: #000;
+  --ink: #fff;
+  --header: #090909;
+  --muted: rgba(255, 255, 255, 0.3);
+}
+button, a { font: inherit; color: inherit; }
+a { text-decoration: none; }
+.wrap { margin: 0 auto; }
+.sheet { position: relative; width: 1728px; height: 6524px; background: var(--bg); transform-origin: top left; }
+.bar { position: fixed; left: 0; right: 0; top: 0; z-index: 20; height: 59px; background: var(--header); }
+.title { position: absolute; left: 25px; top: 22px; margin: 0; font-family: "YZY Mono UI", monospace; font-size: 10px; line-height: 15px; }
+.themes { position: absolute; left: 266px; top: 24px; width: 18px; height: 8px; display: flex; justify-content: space-between; }
+.theme { width: 7.615px; height: 7.615px; border: 1px solid var(--ink); border-radius: 50%; background: transparent; padding: 0; cursor: pointer; }
+.theme.is-dark { background: var(--ink); }
+.nav { position: absolute; left: 50%; top: 22px; width: 268px; margin-left: -134px; display: flex; justify-content: space-between; font-family: "YZY Mono UI", monospace; font-size: 10px; line-height: 15px; text-transform: uppercase; white-space: nowrap; }
+.nav a, .nav span { color: var(--muted); }
+.nav .is-current { color: var(--ink); }
+.terrain { position: absolute; right: 25px; top: 28px; width: 169px; height: 4px; }
+html[data-theme="dark"] .terrain { filter: invert(1); }
+
+.pills { position: absolute; left: 704px; top: 103px; display: flex; gap: 18.96px; }
+.pills button {
+  height: 22px; border: 0; border-radius: 2.276px; background: #f0f0f0; color: #000;
+  font-family: "YZY Mono UI", monospace; font-size: 11.764px; line-height: 17.647px;
+  letter-spacing: 10.9374px; text-transform: uppercase; padding: 3.41px 0 0 13.04px;
+  text-align: left; cursor: pointer; white-space: nowrap;
+}
+.pills button[data-mark="yeezy"] { width: 121.379px; }
+.pills button[data-mark="yzy"],
+.pills button[data-mark="yy"] { width: 80.414px; }
+.pills button.is-on { background: #000; color: #fff; }
+.pills .ghost { color: #f0f0f0; }
+.pills button.is-on .ghost { color: #000; }
+html[data-theme="dark"] .pills button { background: #1a1a1a; color: #fff; }
+html[data-theme="dark"] .pills button.is-on { background: #fff; color: #000; }
+html[data-theme="dark"] .pills .ghost { color: #1a1a1a; }
+html[data-theme="dark"] .pills button.is-on .ghost { color: #fff; }
+
+.shot { position: absolute; display: block; object-fit: cover; }
+.crop { position: absolute; overflow: hidden; }
+.crop img { position: absolute; max-width: none; }
