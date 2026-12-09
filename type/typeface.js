@@ -96,7 +96,7 @@
       var extra = Math.round((value - 400) * 0.12 * 100) / 100;
       if (slider.dataset.for === "editor") {
         target.style.letterSpacing = extra + "px";
-        placeCaret();
+        if (caret) placeCaret();
       } else {
         target.querySelectorAll(".sample").forEach(function (node) {
           var base = parseFloat(node.dataset.base || node.style.letterSpacing || "0");
@@ -128,19 +128,25 @@
     var sel = window.getSelection();
     var box = editor.getBoundingClientRect();
     var scale = box.width / editor.offsetWidth || 1;
+    var range = document.createRange();
+    if (sel && sel.rangeCount && editor.contains(sel.anchorNode)) {
+      range = sel.getRangeAt(0).cloneRange();
+      range.collapse(false);
+    } else {
+      range.selectNodeContents(editor);
+      range.collapse(false);
+    }
+    var rects = range.getClientRects();
     var left = editor.offsetWidth;
     var top = 0;
-    if (sel && sel.rangeCount && editor.contains(sel.anchorNode)) {
-      var range = sel.getRangeAt(0).cloneRange();
-      range.collapse(false);
-      var rects = range.getClientRects();
-      if (rects.length) {
-        left = (rects[0].left - box.left) / scale;
-        top = (rects[0].top - box.top) / scale;
-      }
+    var height = editor.offsetHeight || 90;
+    if (rects.length) {
+      left = (rects[0].left - box.left) / scale;
+      top = (rects[0].top - box.top) / scale;
+      height = rects[0].height / scale;
     }
-    caret.style.left = (editor.offsetLeft + left) + "px";
-    caret.style.top = (editor.offsetTop + top - 16) + "px";
+    caret.style.left = (editor.offsetLeft + left + 6) + "px";
+    caret.style.top = (editor.offsetTop + top + height / 2 - 71) + "px";
   }
   editor.addEventListener("keyup", placeCaret);
   editor.addEventListener("mouseup", placeCaret);
@@ -149,6 +155,8 @@
   document.addEventListener("selectionchange", function () {
     if (document.activeElement === editor) placeCaret();
   });
+  placeCaret();
+  window.addEventListener("load", placeCaret);
 
   document.querySelectorAll(".theme").forEach(function (button) {
     button.addEventListener("click", function () {
@@ -164,10 +172,12 @@
   var wrap = document.getElementById("wrap");
   var sheet = document.getElementById("sheet");
   function fit() {
-    var scale = Math.min(1, window.innerWidth / 1728);
+    var width = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+    var scale = Math.min(1, width / 1728);
     sheet.style.transform = "scale(" + scale + ")";
     wrap.style.width = (1728 * scale) + "px";
     wrap.style.height = (9085 * scale) + "px";
+    placeCaret();
   }
   window.addEventListener("resize", fit);
   fit();

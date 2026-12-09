@@ -4,7 +4,7 @@
 @font-face { font-family: "YZY Mono UI"; src: url("fonts/YZYMono-Forma.otf") format("opentype"); font-display: block; }
 
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--bg); color: var(--ink); }
+html, body { margin: 0; background: var(--bg); color: var(--ink); overflow-x: hidden; }
 html {
   --bg: #fff;
   --ink: #000;
@@ -27,18 +27,19 @@ html[data-theme="dark"] {
 }
 button, a { font: inherit; color: inherit; }
 a { text-decoration: none; }
-.wrap { margin: 0 auto; overflow: hidden; }
+body { min-width: 100%; }
+.wrap { margin: 0 auto; }
 .sheet { position: relative; width: 1728px; height: 9085px; background: var(--bg); transform-origin: top left; }
-.bar { position: absolute; left: 0; top: 0; width: 1728px; height: 59px; background: var(--header); }
+.bar { position: fixed; left: 0; right: 0; top: 0; z-index: 20; height: 59px; background: var(--header); }
 .title { position: absolute; left: 25px; top: 22px; margin: 0; font-family: "YZY Mono UI", monospace; font-size: 10px; line-height: 15px; }
 .themes { position: absolute; left: 266px; top: 24px; width: 18px; height: 8px; display: flex; justify-content: space-between; }
 .theme { width: 7.615px; height: 7.615px; border: 1px solid var(--ink); border-radius: 50%; background: transparent; padding: 0; cursor: pointer; }
 .theme.is-dark { background: var(--ink); }
-.nav { position: absolute; left: 730px; top: 22px; width: 268px; display: flex; justify-content: space-between; font-family: "YZY Mono UI", monospace; font-size: 10px; line-height: 15px; text-transform: uppercase; }
+.nav { position: absolute; left: 50%; top: 22px; width: 268px; margin-left: -134px; display: flex; justify-content: space-between; font-family: "YZY Mono UI", monospace; font-size: 10px; line-height: 15px; text-transform: uppercase; }
 .nav a, .nav span { color: var(--muted); }
 .nav .is-current { color: var(--ink); }
-.terrain { position: absolute; left: 1534px; top: 28px; width: 169px; height: 4px; color: var(--ink); }
-.band { position: absolute; left: 0; background: var(--soft); }
+.terrain { position: absolute; right: 25px; top: 28px; width: 169px; height: 4px; color: var(--ink); }
+.band { position: absolute; left: calc(50% - 50vw); width: 100vw; background: var(--soft); }
 .sample { margin: 0; position: absolute; color: var(--ink); white-space: pre-wrap; }
 [data-cut="round"] .sample, .editor[data-cut="round"] { font-family: "YZY Round", monospace; }
 [data-cut="sharp"] .sample, .editor[data-cut="sharp"] { font-family: "YZY Sharp", monospace; }
@@ -61,17 +62,17 @@ a { text-decoration: none; }
 .space.on-dark { color: #fff; }
 .editor-box { position: absolute; left: 25px; top: 900px; width: 1678px; height: 331px; background: var(--panel); border-radius: 7px; }
 .editor {
-  position: absolute; left: 330px; top: 160px; width: 1019px; margin: 0;
-  font-size: 82.824px; line-height: 1.1; color: var(--panel-ink); text-transform: uppercase;
-  outline: none; caret-color: transparent; min-height: 1.1em; white-space: pre;
+  position: absolute; left: 330px; top: 178px; width: max-content; margin: 0;
+  font-size: 82.824px; line-height: 1.05; color: var(--panel-ink); text-transform: uppercase;
+  outline: none; caret-color: transparent; min-height: 1.05em; white-space: pre; overflow: visible;
 }
 .caret {
   position: absolute; top: 99px; width: 1px; height: 143px; background: var(--panel-ink);
-  opacity: 0; pointer-events: none;
+  pointer-events: none; animation: flicker 1.05s steps(1) infinite;
 }
-.editor-box:focus-within .caret { animation: flicker 1.05s steps(1) infinite; }
 @keyframes flicker { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-.cols { position: absolute; display: grid; grid-template-columns: 326px 326px 326px; column-gap: 65px; }
+.cols { position: absolute; display: grid; grid-template-columns: 326.226px 326.226px 326.226px; column-gap: 65.16px; }
+.cols .sample { position: static; width: 326.226px; white-space: normal; }
 .cols p { margin: 0; }
 .rule { position: absolute; width: 1px; background: var(--line); }
 .overview { position: absolute; }
@@ -90,5 +91,5 @@ html[data-theme="dark"] .glyph-label, html[data-theme="dark"] .code { color: #dd
 #sizes[data-cut="round"] .rest-round { font-family: "YZY Round", monospace; }
 .cell b.is-space { font-family: "YZY Mono UI", monospace; font-size: 11.7px; letter-spacing: 0.98px; padding-top: 28px; color: #454b4c; }
 .sizes .tag { position: absolute; margin: 0; font-family: "YZY Round", monospace; font-size: 10px; letter-spacing: -0.6px; color: #4a4a4a; }
-.sizes .block { position: absolute; margin: 0; color: #0b0b0b; letter-spacing: -1.3px; }
+.sizes .block { position: absolute; margin: 0; color: #0b0b0b; letter-spacing: -1.3px; white-space: pre; }
 html[data-theme="dark"] .sizes .block { color: #fff; }
