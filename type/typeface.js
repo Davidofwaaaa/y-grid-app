@@ -57,28 +57,6 @@
     document.getElementById(row[0]).textContent = row[1];
   });
 
-  document.querySelectorAll(".cuts").forEach(function (group) {
-    ["round", "sharp", "edged"].forEach(function (cut) {
-      var button = document.createElement("button");
-      button.type = "button";
-      button.dataset.cut = cut;
-      button.textContent = { round: "Rounded", sharp: "Sharp", edged: "Edged" }[cut];
-      if (cut === "round") button.className = "is-on";
-      group.appendChild(button);
-    });
-    group.addEventListener("click", function (event) {
-      var button = event.target.closest("button");
-      if (!button) return;
-      var section = document.getElementById(group.dataset.for);
-      if (group.dataset.for === "editor") section = document.getElementById("editor");
-      section.dataset.cut = button.dataset.cut;
-      if (group.dataset.for === "editor") section.dataset.cut = button.dataset.cut;
-      group.querySelectorAll("button").forEach(function (item) {
-        item.classList.toggle("is-on", item === button);
-      });
-    });
-  });
-
   document.getElementById("editor").dataset.cut = "round";
   ["YZY Round", "YZY Sharp", "YZY Edged"].forEach(function (name) {
     document.fonts.load('80px "' + name + '"');
