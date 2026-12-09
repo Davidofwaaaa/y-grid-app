@@ -1,0 +1,88 @@
+@font-face { font-family: "YZY Round"; src: url("fonts/YZYMono-FormaRound.otf") format("opentype"); font-display: block; }
+@font-face { font-family: "YZY Sharp"; src: url("fonts/YZYMono-FormaSharp.otf") format("opentype"); font-display: block; }
+@font-face { font-family: "YZY Edged"; src: url("fonts/YZYMono-FormaEdged.otf") format("opentype"); font-display: block; }
+@font-face { font-family: "YZY Mono UI"; src: url("fonts/YZYMono-Forma.otf") format("opentype"); font-display: block; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+html {
+  --bg: #fff;
+  --ink: #000;
+  --header: #f6f6f6;
+  --muted: rgba(0, 0, 0, 0.3);
+  --soft: #f6f6f6;
+  --panel: #000;
+  --panel-ink: #fff;
+  --line: #000;
+}
+html[data-theme="dark"] {
+  --bg: #000;
+  --ink: #fff;
+  --header: #090909;
+  --muted: rgba(255, 255, 255, 0.3);
+  --soft: #111;
+  --panel: #fff;
+  --panel-ink: #000;
+  --line: #fff;
+}
+button, a { font: inherit; color: inherit; }
+a { text-decoration: none; }
+.wrap { margin: 0 auto; overflow: hidden; }
+.sheet { position: relative; width: 1728px; height: 8210px; background: var(--bg); transform-origin: top left; }
+.bar { position: absolute; left: 0; top: 0; width: 1728px; height: 59px; background: var(--header); }
+.title { position: absolute; left: 25px; top: 22px; margin: 0; font-family: "YZY Mono UI", monospace; font-size: 10px; line-height: 15px; }
+.themes { position: absolute; left: 266px; top: 24px; width: 18px; height: 8px; display: flex; justify-content: space-between; }
+.theme { width: 7.615px; height: 7.615px; border: 1px solid var(--ink); border-radius: 50%; background: transparent; padding: 0; cursor: pointer; }
+.theme.is-dark { background: var(--ink); }
+.nav { position: absolute; left: 730px; top: 22px; width: 268px; display: flex; justify-content: space-between; font-family: "YZY Mono UI", monospace; font-size: 10px; line-height: 15px; text-transform: uppercase; }
+.nav a, .nav span { color: var(--muted); }
+.nav .is-current { color: var(--ink); }
+.terrain { position: absolute; left: 1534px; top: 28px; width: 169px; height: 4px; color: var(--ink); }
+.band { position: absolute; left: 0; background: var(--soft); }
+.sample { margin: 0; position: absolute; color: var(--ink); white-space: pre-wrap; }
+[data-cut="round"] .sample, .editor[data-cut="round"] { font-family: "YZY Round", monospace; }
+[data-cut="sharp"] .sample, .editor[data-cut="sharp"] { font-family: "YZY Sharp", monospace; }
+[data-cut="edged"] .sample, .editor[data-cut="edged"] { font-family: "YZY Edged", monospace; }
+.ui { position: absolute; margin: 0; font-family: "YZY Mono UI", monospace; color: var(--ink); text-transform: uppercase; }
+.cuts { position: absolute; display: flex; gap: 20px; z-index: 2; }
+.cuts button { height: 18px; border: 0; border-radius: 1.839px; background: var(--soft); color: var(--ink); font-family: "YZY Mono UI", monospace; font-size: 10px; line-height: 14px; letter-spacing: -2.62px; text-transform: uppercase; padding: 2px 0 0 10px; text-align: left; cursor: pointer; }
+.cuts button[data-cut="round"] { width: 68px; }
+.cuts button[data-cut="sharp"] { width: 54px; }
+.cuts button[data-cut="edged"] { width: 56px; }
+.cuts button.is-on { background: var(--ink); color: var(--bg); }
+.cuts.on-dark button { background: #a0a0a0; color: #000; }
+.cuts.on-dark button.is-on { background: #fff; color: #000; }
+.cuts.on-gray button { background: #fff; color: #000; }
+.cuts.on-gray button.is-on { background: #000; color: #fff; }
+.space { position: absolute; display: flex; align-items: center; height: 15px; z-index: 2; font-family: "YZY Mono UI", monospace; font-size: 10px; line-height: 15px; text-transform: uppercase; }
+.space .line { position: relative; width: 114px; height: 15px; margin: 0 8px 0 6px; cursor: pointer; touch-action: none; }
+.space .line::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: currentColor; }
+.space .line i { position: absolute; top: 3px; width: 9px; height: 9px; background: currentColor; transform: translateX(-50%); }
+.space.on-dark { color: #fff; }
+.editor-box { position: absolute; left: 25px; top: 900px; width: 1678px; height: 331px; background: var(--panel); border-radius: 7px; }
+.editor {
+  position: absolute; left: 330px; top: 160px; width: 1019px; margin: 0;
+  font-size: 82.824px; line-height: 1.1; color: var(--panel-ink); text-transform: uppercase;
+  outline: none; caret-color: transparent; min-height: 1.1em; white-space: pre;
+}
+.caret {
+  position: absolute; top: 99px; width: 1px; height: 143px; background: var(--panel-ink);
+  opacity: 0; pointer-events: none;
+}
+.editor-box:focus-within .caret { animation: flicker 1.05s steps(1) infinite; }
+@keyframes flicker { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+.cols { position: absolute; display: grid; grid-template-columns: 326px 326px 326px; column-gap: 65px; }
+.cols p { margin: 0; }
+.rule { position: absolute; width: 1px; background: var(--line); }
+.overview { position: absolute; }
+.glyph-label { font-family: "YZY Mono UI", monospace; font-size: 14.632px; letter-spacing: -3.902px; margin: 0 0 17px; color: #17191a; }
+html[data-theme="dark"] .glyph-label, html[data-theme="dark"] .code { color: #ddd; }
+.row { display: grid; grid-template-columns: repeat(13, 78.04px); gap: 7.8px 7.8px; }
+.cell { height: 83.89px; border-top: 0.5px solid var(--line); border-bottom: 0.5px solid var(--line); position: relative; }
+.cell b { display: block; text-align: center; font-size: 47.8px; font-weight: 400; line-height: 48px; padding-top: 16px; font-family: "YZY Round", monospace; }
+.cell span, .code { display: block; text-align: center; font-family: "YZY Mono UI", monospace; font-size: 9.755px; letter-spacing: -1.88px; color: #555b5c; }
+.sizes { position: absolute; width: 1120px; height: 618px; }
+.sizes .hair { position: absolute; height: 1px; background: #969696; }
+.sizes .tag { position: absolute; margin: 0; font-family: "YZY Round", monospace; font-size: 10px; letter-spacing: -0.6px; color: #4a4a4a; }
+.sizes .block { position: absolute; margin: 0; color: #0b0b0b; letter-spacing: -1.3px; }
+html[data-theme="dark"] .sizes .block { color: #fff; }
