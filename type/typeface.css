@@ -115,15 +115,13 @@ html[data-theme="dark"] .modes button.is-on svg { color: #fff; }
 .letter-styles.is-build .diagram { display: block; }
 .dletter { position: absolute; margin: 0; font-size: 467.115px; line-height: 601.575px; color: #e5e5e5; }
 .dletter.is-z { color: rgba(0, 0, 0, 0.1); }
-.spin { position: absolute; display: flex; align-items: center; justify-content: center; overflow: visible; }
-.spin .rot { flex: none; line-height: 0; }
-.spin img { display: block; max-width: none; }
+.stroke { position: absolute; display: block; max-width: none; }
 .dot { position: absolute; display: block; max-width: none; }
 .sq { position: absolute; width: 14px; height: 14px; box-sizing: border-box; background: #d9d9d9; border: 0.25px dashed #000; }
 .wlab { position: absolute; margin: 0; font-family: "YZY Mono UI", monospace; font-size: 10px; line-height: 15px; text-transform: uppercase; color: #000; }
 .wline { position: absolute; display: block; }
 .wthumb { position: absolute; width: 9px; height: 9px; box-sizing: border-box; background: #000; border: 1px solid #000; }
-html[data-theme="dark"] .diagram .spin,
+html[data-theme="dark"] .diagram .stroke,
 html[data-theme="dark"] .diagram .dot,
 html[data-theme="dark"] .diagram .sq,
 html[data-theme="dark"] .diagram .wlab,
