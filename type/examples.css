@@ -9,11 +9,18 @@ html {
   --header: #f6f6f6;
   --muted: rgba(0, 0, 0, 0.3);
 }
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #fff; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --header { syntax: "<color>"; inherits: true; initial-value: #f6f6f6; }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: rgba(0, 0, 0, 0.3); }
 html[data-theme="dark"] {
   --bg: #000;
   --ink: #fff;
   --header: #090909;
   --muted: rgba(255, 255, 255, 0.3);
+}
+html.theme-fade[data-theme="dark"] {
+  transition: --bg 200ms, --ink 200ms, --header 200ms, --muted 200ms;
 }
 button, a { font: inherit; color: inherit; }
 a { text-decoration: none; }

@@ -16,6 +16,14 @@ html {
   --panel-ink: #fff;
   --line: #000;
 }
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #fff; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --header { syntax: "<color>"; inherits: true; initial-value: #f6f6f6; }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: rgba(0, 0, 0, 0.3); }
+@property --soft { syntax: "<color>"; inherits: true; initial-value: #f6f6f6; }
+@property --panel { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --panel-ink { syntax: "<color>"; inherits: true; initial-value: #fff; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: #000; }
 html[data-theme="dark"] {
   --bg: #000;
   --ink: #fff;
@@ -25,6 +33,9 @@ html[data-theme="dark"] {
   --panel: #fff;
   --panel-ink: #000;
   --line: #fff;
+}
+html.theme-fade[data-theme="dark"] {
+  transition: --bg 200ms, --ink 200ms, --header 200ms, --muted 200ms, --soft 200ms, --panel 200ms, --panel-ink 200ms, --line 200ms;
 }
 button, a { font: inherit; color: inherit; }
 a { text-decoration: none; }

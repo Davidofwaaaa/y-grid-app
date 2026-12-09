@@ -173,6 +173,7 @@
     button.addEventListener("click", function () {
       var current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
       var theme = button.classList.contains("is-dark") ? (current === "light" ? "dark" : "light") : "light";
+      document.documentElement.classList.toggle("theme-fade", current === "light" && theme === "dark");
       document.documentElement.setAttribute("data-theme", theme);
       try { localStorage.setItem("yzy-type-theme", theme); } catch (err) {}
     });
