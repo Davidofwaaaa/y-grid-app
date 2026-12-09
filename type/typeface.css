@@ -4,7 +4,8 @@
 @font-face { font-family: "YZY Mono UI"; src: url("fonts/YZYMono-Forma.otf") format("opentype"); font-display: block; }
 
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--bg); color: var(--ink); overflow-x: hidden; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); overflow-x: hidden; scrollbar-width: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 html {
   --bg: #fff;
   --ink: #000;
@@ -35,7 +36,7 @@ body { min-width: 100%; }
 .themes { position: absolute; left: 266px; top: 24px; width: 18px; height: 8px; display: flex; justify-content: space-between; }
 .theme { width: 7.615px; height: 7.615px; border: 1px solid var(--ink); border-radius: 50%; background: transparent; padding: 0; cursor: pointer; }
 .theme.is-dark { background: var(--ink); }
-.nav { position: absolute; left: 50%; top: 22px; width: 268px; margin-left: -134px; display: flex; justify-content: space-between; font-family: "YZY Mono UI", monospace; font-size: 10px; line-height: 15px; text-transform: uppercase; }
+.nav { position: absolute; left: 50%; top: 22px; width: 268px; margin-left: -134px; display: flex; justify-content: space-between; font-family: "YZY Mono UI", monospace; font-size: 10px; line-height: 15px; text-transform: uppercase; white-space: nowrap; }
 .nav a, .nav span { color: var(--muted); }
 .nav .is-current { color: var(--ink); }
 .terrain { position: absolute; right: 25px; top: 28px; width: 169px; height: 4px; color: var(--ink); }
