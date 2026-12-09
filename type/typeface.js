@@ -4,51 +4,57 @@
   var MAX = 800;
   document.querySelectorAll(".copy").forEach(function (node) { node.textContent = COPY; });
 
-  var groups = {
-    "A–M": "ABCDEFGHIJKLM",
-    "N–Z": "NOPQRSTUVWXYZ",
-    Figures: "0123456789",
-    Punctuation: ".,:;·…-/’”“„¶",
-    Operators: "+−=",
-    Currency: "$€¥"
-  };
   var overview = document.getElementById("overview");
-  function cells(chars) {
-    var row = document.createElement("div");
-    row.className = "row";
-    chars.split("").forEach(function (ch) {
+  function glyphGroup(spec) {
+    var block = document.createElement("div");
+    block.style.position = "absolute";
+    block.style.left = spec.left + "px";
+    block.style.top = spec.top + "px";
+    var label = document.createElement("p");
+    label.className = "glyph-label";
+    label.textContent = spec.label;
+    block.appendChild(label);
+    var chars = Array.from(spec.chars);
+    chars.forEach(function (ch, index) {
       var cell = document.createElement("div");
       cell.className = "cell";
+      cell.style.position = "absolute";
+      cell.style.left = ((index % spec.cols) * 85.84) + "px";
+      cell.style.top = (32.19 + Math.floor(index / spec.cols) * 83.25) + "px";
       var glyph = document.createElement("b");
-      glyph.textContent = ch === " " ? "" : ch;
+      if (ch === " ") {
+        glyph.textContent = "SPACE";
+        glyph.className = "is-space";
+      } else {
+        glyph.textContent = ch;
+      }
       var code = document.createElement("span");
       var hex = ch.codePointAt(0).toString(16).toUpperCase();
       code.textContent = "U+" + ("0000" + hex).slice(-4);
       cell.appendChild(glyph);
       cell.appendChild(code);
-      row.appendChild(cell);
+      block.appendChild(cell);
     });
-    return row;
+    overview.appendChild(block);
   }
   [
-    ["Uppercase", "ABCDEFGHIJKLM"],
-    ["", "NOPQRSTUVWXYZ"],
-    ["Figures", "0123456789"],
-    ["Punctuation", ".,:;·…-/’”“„¶"],
-    ["Operators", "+−="],
-    ["Currency", "$€¥"],
-    ["Unicode", "K;·"]
-  ].forEach(function (item) {
-    var block = document.createElement("div");
-    block.style.marginBottom = "28px";
-    if (item[0]) {
-      var label = document.createElement("p");
-      label.className = "glyph-label";
-      label.textContent = item[0];
-      block.appendChild(label);
-    }
-    block.appendChild(cells(item[1]));
-    overview.appendChild(block);
+    { label: "Uppercase", top: 6366.75, left: 310.18, cols: 13, chars: "ABCDEFGHIJKLMNOPQRSTUVWXYZ" },
+    { label: "Figures", top: 6618.31, left: 310.18, cols: 13, chars: "0123456789" },
+    { label: "Punctuation", top: 6786.96, left: 310.18, cols: 13, chars: ".,:;·…-/’”“„¶" },
+    { label: "Operators", top: 6955.61, left: 310.18, cols: 13, chars: "+−=" },
+    { label: "Currency", top: 6955.61, left: 653.55, cols: 13, chars: "$€¥" },
+    { label: "Spacing", top: 6955.61, left: 996.92, cols: 13, chars: " " },
+    { label: "Unicode equivalents", top: 6955.61, left: 1168.61, cols: 13, chars: "K;·" }
+  ].forEach(glyphGroup);
+  [
+    ["male-code", "BX-01\nHD-03\nLS-03\nPT-04\nPT-05\nSH-01\nSK-01\nSP-06\nTS-03\nTT-06\nWB-01"],
+    ["male-item", "Boxer shorts\nHoodie\nLong-sleeve\nTrousers\nTrousers\nShorts\nSocks\nSweatpants\nT-shirt\nTank top\nWindbreaker"],
+    ["female-code", "BD-03\nBD-04\nBD-10\nBR-09\nHB-01\nHL-03\nKP-01\nKS-01\nLG-01\nLG-04\nLG-13\nLG-14\nSH-06\nTS-04\nTT-02\nTT-04\nWJ-02"],
+    ["female-item", "Bodysuit\nBodysuit\nBodysuit\nBra\nHandbag\nHeels\nMowalola Kitty Panty\nMowalola Kitty Short\nLeggings\nLeggings\nLeggings\nLeggings\nShorts\nT-shirt\nTank top\nTank top\nJacket"],
+    ["shared-code", "800S\nAB-01\nBP-01\nBP-02\nSG-03\nYS-01\nYS-02"],
+    ["shared-item", "Sneakers\nAlpha Boots\nBackpack\nBackpack\nSunglasses\nSlides\nSlides"]
+  ].forEach(function (row) {
+    document.getElementById(row[0]).textContent = row[1];
   });
 
   document.querySelectorAll(".cuts").forEach(function (group) {
@@ -161,7 +167,7 @@
     var scale = Math.min(1, window.innerWidth / 1728);
     sheet.style.transform = "scale(" + scale + ")";
     wrap.style.width = (1728 * scale) + "px";
-    wrap.style.height = (8210 * scale) + "px";
+    wrap.style.height = (9085 * scale) + "px";
   }
   window.addEventListener("resize", fit);
   fit();

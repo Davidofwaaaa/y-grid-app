@@ -28,7 +28,7 @@ html[data-theme="dark"] {
 button, a { font: inherit; color: inherit; }
 a { text-decoration: none; }
 .wrap { margin: 0 auto; overflow: hidden; }
-.sheet { position: relative; width: 1728px; height: 8210px; background: var(--bg); transform-origin: top left; }
+.sheet { position: relative; width: 1728px; height: 9085px; background: var(--bg); transform-origin: top left; }
 .bar { position: absolute; left: 0; top: 0; width: 1728px; height: 59px; background: var(--header); }
 .title { position: absolute; left: 25px; top: 22px; margin: 0; font-family: "YZY Mono UI", monospace; font-size: 10px; line-height: 15px; }
 .themes { position: absolute; left: 266px; top: 24px; width: 18px; height: 8px; display: flex; justify-content: space-between; }
@@ -82,7 +82,13 @@ html[data-theme="dark"] .glyph-label, html[data-theme="dark"] .code { color: #dd
 .cell b { display: block; text-align: center; font-size: 47.8px; font-weight: 400; line-height: 48px; padding-top: 16px; font-family: "YZY Round", monospace; }
 .cell span, .code { display: block; text-align: center; font-family: "YZY Mono UI", monospace; font-size: 9.755px; letter-spacing: -1.88px; color: #555b5c; }
 .sizes { position: absolute; width: 1120px; height: 618px; }
-.sizes .hair { position: absolute; height: 1px; background: #969696; }
+.hairline, .sizes .hair { position: absolute; height: 1px; background: #969696; }
+#glyphs[data-cut="sharp"] .cell b:not(.is-space), #sizes[data-cut="sharp"] .block { font-family: "YZY Sharp", monospace; }
+#glyphs[data-cut="edged"] .cell b:not(.is-space), #sizes[data-cut="edged"] .block { font-family: "YZY Edged", monospace; }
+#overview { left: 0; top: 0; }
+#sizes[data-cut="round"] .rest-sharp { font-family: "YZY Sharp", monospace; }
+#sizes[data-cut="round"] .rest-round { font-family: "YZY Round", monospace; }
+.cell b.is-space { font-family: "YZY Mono UI", monospace; font-size: 11.7px; letter-spacing: 0.98px; padding-top: 28px; color: #454b4c; }
 .sizes .tag { position: absolute; margin: 0; font-family: "YZY Round", monospace; font-size: 10px; letter-spacing: -0.6px; color: #4a4a4a; }
 .sizes .block { position: absolute; margin: 0; color: #0b0b0b; letter-spacing: -1.3px; }
 html[data-theme="dark"] .sizes .block { color: #fff; }
