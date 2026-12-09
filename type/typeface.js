@@ -176,7 +176,7 @@
     var scale = Math.min(1, width / 1728);
     sheet.style.transform = "scale(" + scale + ")";
     wrap.style.width = (1728 * scale) + "px";
-    wrap.style.height = (9085 * scale) + "px";
+    wrap.style.height = (11940 * scale) + "px";
     placeCaret();
   }
   window.addEventListener("resize", fit);
