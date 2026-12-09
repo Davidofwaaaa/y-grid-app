@@ -5,7 +5,7 @@
 
   function paintColumn(col) {
     var face = '"' + FONTS[col.dataset.cut] + '", monospace';
-    col.querySelectorAll(".lletter, .lfollow").forEach(function (node) {
+    col.querySelectorAll(".glyph, .lfollow").forEach(function (node) {
       node.style.fontFamily = face;
     });
   }

@@ -106,13 +106,13 @@ html[data-theme="dark"] .sizes .block { color: #fff; }
 .modes .build-mark::after { left: 3px; top: 7px; width: 10px; height: 1px; }
 .modes button.is-on .build-mark { border-color: #111; }
 .lstage { position: absolute; width: 460px; height: 560px; }
-.lletter {
-  position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center;
-  font-size: 400px; line-height: 1; color: #111; text-transform: uppercase; white-space: pre; overflow: hidden;
-  user-select: none;
+.glyph {
+  position: absolute; top: 9616px; left: 298px; margin: 0;
+  font-size: 467.115px; line-height: 601.575px; color: var(--ink);
+  white-space: nowrap; user-select: none; pointer-events: none;
 }
-.letter-styles.is-build .lletter { visibility: hidden; }
-.diagram { display: none; position: absolute; left: 216px; top: 9331px; width: 1296px; height: 980px; pointer-events: none; }
+.letter-styles.is-build .glyph { visibility: hidden; }
+.diagram { display: none; position: absolute; left: 223px; top: 9302px; width: 1296px; height: 980px; pointer-events: none; }
 .letter-styles.is-build .diagram { display: block; }
 .dletter { position: absolute; margin: 0; font-size: 467.115px; line-height: 601.575px; color: #e5e5e5; }
 .spin { position: absolute; display: flex; align-items: center; justify-content: center; overflow: visible; }
