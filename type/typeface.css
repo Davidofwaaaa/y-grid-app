@@ -81,7 +81,7 @@ html[data-theme="dark"] .terrain { filter: invert(1); }
 .glyph-label { font-family: "YZY Mono UI", monospace; font-size: 14.632px; letter-spacing: -3.902px; margin: 0 0 17px; color: #17191a; }
 html[data-theme="dark"] .glyph-label, html[data-theme="dark"] .code { color: #ddd; }
 .row { display: grid; grid-template-columns: repeat(13, 78.04px); gap: 7.8px 7.8px; }
-.cell { height: 83.89px; border-top: 0.5px solid var(--line); border-bottom: 0.5px solid var(--line); position: relative; }
+.cell { height: 83.89px; position: relative; }
 .cell b { display: block; text-align: center; font-size: 47.8px; font-weight: 400; line-height: 48px; padding-top: 16px; font-family: "YZY Round", monospace; }
 .cell span, .code { display: block; text-align: center; font-family: "YZY Mono UI", monospace; font-size: 9.755px; letter-spacing: -1.88px; color: #555b5c; }
 .sizes { position: absolute; width: 1120px; height: 618px; }
