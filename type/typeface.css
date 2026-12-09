@@ -114,20 +114,30 @@ html[data-theme="dark"] .modes button.is-on svg { color: #fff; }
 .diagram { display: none; position: absolute; left: 223px; top: 9302px; width: 1296px; height: 980px; pointer-events: none; }
 .letter-styles.is-build .diagram { display: block; }
 .dletter { position: absolute; margin: 0; font-size: 467.115px; line-height: 601.575px; color: #e5e5e5; }
+.dletter.is-z { color: rgba(0, 0, 0, 0.1); }
 .spin { position: absolute; display: flex; align-items: center; justify-content: center; overflow: visible; }
 .spin .rot { flex: none; line-height: 0; }
 .spin img { display: block; max-width: none; }
 .dot { position: absolute; display: block; max-width: none; }
 .sq { position: absolute; width: 14px; height: 14px; box-sizing: border-box; background: #d9d9d9; border: 0.25px dashed #000; }
+.wlab { position: absolute; margin: 0; font-family: "YZY Mono UI", monospace; font-size: 10px; line-height: 15px; text-transform: uppercase; color: #000; }
+.wline { position: absolute; display: block; }
+.wthumb { position: absolute; width: 9px; height: 9px; box-sizing: border-box; background: #000; border: 1px solid #000; }
 html[data-theme="dark"] .diagram .spin,
 html[data-theme="dark"] .diagram .dot,
-html[data-theme="dark"] .diagram .sq { filter: invert(1); }
+html[data-theme="dark"] .diagram .sq,
+html[data-theme="dark"] .diagram .wlab,
+html[data-theme="dark"] .diagram .wline,
+html[data-theme="dark"] .diagram .wthumb { filter: invert(1); }
 .lfollow { position: absolute; margin: 0; transform-origin: center top; }
-.lcuts { position: absolute; display: flex; gap: 18px; z-index: 2; }
-.lcuts button { height: 18px; border: 0; border-radius: 1.839px; background: #fff; color: #111; font-family: "YZY Mono UI", monospace; font-size: 10px; letter-spacing: -2.62px; text-transform: uppercase; padding: 2px 0 0 10px; text-align: left; cursor: pointer; }
+.lfollow.body { font-family: "YZY Mono UI", monospace; }
+.lcuts { position: absolute; display: flex; gap: 20px; z-index: 2; }
+.lcuts button { height: 17.345px; border: 0; border-radius: 1.839px; background: #f6f6f6; color: #111; font-family: "YZY Mono UI", monospace; font-size: 10px; letter-spacing: -2.62px; text-transform: uppercase; padding: 2.76px 0 0 10.54px; text-align: left; cursor: pointer; }
+html[data-theme="dark"] .lcuts button { background: #161616; color: #fff; }
+html[data-theme="dark"] .lcuts button.is-on { background: #fff; color: #000; }
 .lcuts button[data-cut="round"] { width: 68px; }
 .lcuts button[data-cut="sharp"] { width: 54px; }
-.lcuts button[data-cut="edged"] { width: 56px; }
+.lcuts button[data-cut="edged"] { width: 56px; margin-left: 1px; }
 .lcuts button.is-on { background: #111; color: #fff; }
 .lweight { position: absolute; display: flex; align-items: center; height: 15px; font-family: "YZY Mono UI", monospace; font-size: 10px; letter-spacing: 0.4px; text-transform: uppercase; }
 .lweight .line { position: relative; width: 114px; height: 15px; margin: 0 10px; cursor: pointer; touch-action: none; }
