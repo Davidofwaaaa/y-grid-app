@@ -30,24 +30,6 @@ a { text-decoration: none; }
 .terrain { position: absolute; right: 25px; top: 28px; width: 169px; height: 4px; }
 html[data-theme="dark"] .terrain { filter: invert(1); }
 
-.pills { position: absolute; left: 704px; top: 103px; display: flex; gap: 18.96px; }
-.pills button {
-  height: 22px; border: 0; border-radius: 2.276px; background: #f0f0f0; color: #000;
-  font-family: "YZY Mono UI", monospace; font-size: 11.764px; line-height: 17.647px;
-  letter-spacing: 10.9374px; text-transform: uppercase; padding: 3.41px 0 0 13.04px;
-  text-align: left; cursor: pointer; white-space: nowrap;
-}
-.pills button[data-mark="yeezy"] { width: 121.379px; }
-.pills button[data-mark="yzy"],
-.pills button[data-mark="yy"] { width: 80.414px; }
-.pills button.is-on { background: #000; color: #fff; }
-.pills .ghost { color: #f0f0f0; }
-.pills button.is-on .ghost { color: #000; }
-html[data-theme="dark"] .pills button { background: #1a1a1a; color: #fff; }
-html[data-theme="dark"] .pills button.is-on { background: #fff; color: #000; }
-html[data-theme="dark"] .pills .ghost { color: #1a1a1a; }
-html[data-theme="dark"] .pills button.is-on .ghost { color: #fff; }
-
 .shot { position: absolute; display: block; object-fit: cover; }
 .crop { position: absolute; overflow: hidden; }
 .crop img { position: absolute; max-width: none; }

@@ -10,14 +10,6 @@
     if (saved === "dark" || saved === "light") document.documentElement.setAttribute("data-theme", saved);
   } catch (err) {}
 
-  document.querySelectorAll(".pills button").forEach(function (button) {
-    button.addEventListener("click", function () {
-      document.querySelectorAll(".pills button").forEach(function (item) {
-        item.classList.toggle("is-on", item === button);
-      });
-    });
-  });
-
   var wrap = document.getElementById("wrap");
   var sheet = document.getElementById("sheet");
   function fit() {
