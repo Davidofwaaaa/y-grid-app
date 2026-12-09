@@ -25,7 +25,7 @@
     var scale = Math.min(1, width / 1728);
     sheet.style.transform = "scale(" + scale + ")";
     wrap.style.width = (1728 * scale) + "px";
-    wrap.style.height = (6524 * scale) + "px";
+    wrap.style.height = (12251.66 * scale) + "px";
   }
   window.addEventListener("resize", fit);
   fit();
