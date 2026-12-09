@@ -38,13 +38,13 @@
     overview.appendChild(block);
   }
   [
-    { label: "Uppercase", top: 6366.75, left: 310.18, cols: 13, chars: "ABCDEFGHIJKLMNOPQRSTUVWXYZ" },
-    { label: "Figures", top: 6618.31, left: 310.18, cols: 13, chars: "0123456789" },
-    { label: "Punctuation", top: 6786.96, left: 310.18, cols: 13, chars: ".,:;·…-/’”“„¶" },
-    { label: "Operators", top: 6955.61, left: 310.18, cols: 13, chars: "+−=" },
-    { label: "Currency", top: 6955.61, left: 653.55, cols: 13, chars: "$€¥" },
-    { label: "Spacing", top: 6955.61, left: 996.92, cols: 13, chars: " " },
-    { label: "Unicode equivalents", top: 6955.61, left: 1168.61, cols: 13, chars: "K;·" }
+    { label: "Uppercase", top: 6600.75, left: 310.18, cols: 13, chars: "ABCDEFGHIJKLMNOPQRSTUVWXYZ" },
+    { label: "Figures", top: 6852.31, left: 310.18, cols: 13, chars: "0123456789" },
+    { label: "Punctuation", top: 7025.16, left: 310.18, cols: 13, chars: ".,:;·…-/’”“„¶" },
+    { label: "Operators", top: 7189.08, left: 310.18, cols: 13, chars: "+−=" },
+    { label: "Currency", top: 7189.08, left: 653.55, cols: 13, chars: "$€¥" },
+    { label: "Spacing", top: 7189.08, left: 996.92, cols: 13, chars: " " },
+    { label: "Unicode equivalents", top: 7189.08, left: 1168.61, cols: 13, chars: "K;·" }
   ].forEach(glyphGroup);
   [
     ["male-code", "BX-01\nHD-03\nLS-03\nPT-04\nPT-05\nSH-01\nSK-01\nSP-06\nTS-03\nTT-06\nWB-01"],
@@ -176,7 +176,7 @@
     var scale = Math.min(1, width / 1728);
     sheet.style.transform = "scale(" + scale + ")";
     wrap.style.width = (1728 * scale) + "px";
-    wrap.style.height = (11940 * scale) + "px";
+    wrap.style.height = (12124 * scale) + "px";
     placeCaret();
   }
   window.addEventListener("resize", fit);
