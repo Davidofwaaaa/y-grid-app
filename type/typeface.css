@@ -73,6 +73,7 @@ html[data-theme="dark"] .terrain { filter: invert(1); }
 .space .line::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: currentColor; }
 .space .line i { position: absolute; top: 3px; width: 9px; height: 9px; background: currentColor; transform: translateX(-50%); }
 .space.on-dark { color: #fff; }
+html[data-theme="dark"] .space.on-dark { color: #000; }
 .editor-box { position: absolute; left: 25px; top: 900px; width: 1678px; height: 331px; background: var(--panel); border-radius: 7px; }
 .editor {
   position: absolute; left: 284.94px; top: 182px; width: max-content; max-width: 1144px; margin: 0;
