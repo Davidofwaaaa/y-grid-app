@@ -96,17 +96,14 @@ html[data-theme="dark"] .cell b.is-space { color: #ddd; }
 .sizes .tag { position: absolute; margin: 0; font-family: "YZY Round", monospace; font-size: 10px; letter-spacing: -0.6px; color: #4a4a4a; }
 .sizes .block { position: absolute; margin: 0; color: #0b0b0b; letter-spacing: -1.3px; white-space: pre; }
 html[data-theme="dark"] .sizes .block { color: #fff; }
-.modes { position: absolute; left: 0; right: 0; display: flex; justify-content: center; gap: 28px; }
-.modes button { border: 0; background: transparent; display: flex; align-items: center; gap: 8px; font-family: "YZY Mono UI", monospace; font-size: 10px; letter-spacing: 1.4px; text-transform: uppercase; color: rgba(0, 0, 0, 0.35); cursor: pointer; }
+.modes { position: absolute; left: 0; right: 0; display: flex; justify-content: center; gap: 30px; }
+.modes button { border: 0; background: transparent; display: flex; align-items: center; gap: 11px; padding: 0; font-family: "YZY Mono UI", monospace; font-size: 10px; line-height: 1; letter-spacing: -0.6px; text-transform: uppercase; color: rgba(0, 0, 0, 0.3); cursor: pointer; }
 .modes button.is-on { color: #4a4a4a; }
-.modes .shape-mark, .modes .build-mark { width: 16px; height: 16px; border-radius: 50%; box-sizing: border-box; }
-.modes .shape-mark { border: 1px solid #cfcfcf; }
-.modes button.is-on .shape-mark { background: #bdbdbd; border-color: #bdbdbd; }
-.modes .build-mark { border: 1px solid #cfcfcf; position: relative; }
-.modes .build-mark::before, .modes .build-mark::after { content: ""; position: absolute; background: #9a9a9a; }
-.modes .build-mark::before { left: 7px; top: 3px; width: 1px; height: 10px; }
-.modes .build-mark::after { left: 3px; top: 7px; width: 10px; height: 1px; }
-.modes button.is-on .build-mark { border-color: #111; }
+.modes button svg { display: block; flex: none; }
+.modes button.is-on svg { color: #111; }
+html[data-theme="dark"] .modes button { color: rgba(255, 255, 255, 0.3); }
+html[data-theme="dark"] .modes button.is-on { color: #d0d0d0; }
+html[data-theme="dark"] .modes button.is-on svg { color: #fff; }
 .lstage { position: absolute; width: 460px; height: 560px; }
 .glyph {
   position: absolute; top: 9616px; left: 298px; margin: 0;
