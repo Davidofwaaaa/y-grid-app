@@ -456,6 +456,7 @@
     flex-wrap: nowrap;
   }
   .lcuts button { letter-spacing: -2.62px; }
+  .letter-styles.is-build .lcuts { display: none; }
   .letter-styles .glyph {
     position: absolute !important;
     left: 0 !important;
