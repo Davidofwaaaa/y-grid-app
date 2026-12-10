@@ -4,6 +4,8 @@
   font-display: block;
 }
 
+.here { display: none; }
+
 /* Mobile frames are 390 wide. Desktop sheets stay as they are above 760. */
 
 @media (max-width: 760px) {
@@ -85,16 +87,18 @@
     color: #585858;
   }
   .nav .is-current { color: #0b0b0b; }
-  .nav .is-current::after {
-    content: "";
+  .nav .here {
+    display: block;
     position: absolute;
     left: 50%;
     bottom: 0;
     width: 40px;
     height: 2px;
     margin-left: -20px;
-    background: currentColor;
+    background: #0b0b0b;
+    pointer-events: none;
   }
+  html[data-theme="dark"] .nav .here { background: #f4f4f4; }
   html[data-theme="dark"] .nav a,
   html[data-theme="dark"] .nav span { color: #a7a7a7; }
   html[data-theme="dark"] .nav .is-current { color: #f4f4f4; }
