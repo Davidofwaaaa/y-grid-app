@@ -139,9 +139,9 @@
       var shown = specimen.querySelector(".word.is-on");
       var next = specimen.querySelector(".word:not(.is-on)");
       next.textContent = marks[mark];
-      styleWord(next, parseFloat(shown.style.letterSpacing), parseFloat(shown.style.fontSize));
       next.classList.add("is-on");
       shown.classList.remove("is-on");
+      paint();
     });
   });
 

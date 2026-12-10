@@ -542,16 +542,35 @@
     margin-left: -9.5px;
   }
   .board .terrain { top: 25px; right: 24px; width: 81px; height: 2px; }
-  .board .pills { display: none; }
+  .board .pills {
+    display: flex;
+    left: 24px;
+    top: 129px;
+    gap: 11.86px;
+    width: 341px;
+    transform: none;
+  }
+  .board .pills button {
+    width: 105.76px;
+    height: 19.17px;
+    border: 0;
+    border-radius: 1.983px;
+    padding: 2.97px 0 0 11.36px;
+    font-size: 10.25px;
+    line-height: 15.375px;
+    letter-spacing: 9.53px;
+  }
   .specimen {
     top: 126px;
     bottom: 176px;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    padding-left: 24px;
+    display: block;
+    padding: 0;
   }
   .word {
+    position: absolute;
+    left: 24px;
+    top: 50%;
+    transform: translateY(-50%);
     font-family: "YZY Mono", monospace;
     line-height: 59.275px;
     color: #0c0c0c;
