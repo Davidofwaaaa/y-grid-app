@@ -79,8 +79,8 @@
     var img = document.createElement("img");
     img.src = "assets/construction/strokes/" + file;
     img.alt = "";
-    img.width = w;
-    img.height = h;
+    img.style.width = w + "px";
+    img.style.height = h + "px";
     img.style.left = x + "px";
     img.style.top = y + "px";
     return img;
@@ -97,9 +97,9 @@
       box.appendChild(dot(76.56, 188.08, 6.8));
     },
     sharp: function (box) {
-      [[13.1, 37.86, 172.78], [16.5, 37.86, 172.78], [127.65, 37.86, 170.84], [128.13, 43.68, 165.02]].forEach(function (v) { box.appendChild(line("v", v[0], v[1], v[2])); });
-      [[-20.87, 43.68, 184.43], [-20.87, 65.52, 184.43], [-20.87, 181.04, 184.43], [-20.87, 202.88, 183.46]].forEach(function (v) { box.appendChild(line("h", v[0], v[1], v[2])); });
-      [[16.5, 43.68], [120.85, 43.68], [16.5, 58.73], [121.34, 181.04], [13.1, 196.08], [121.34, 196.08]].forEach(function (v) { box.appendChild(square(v[0], v[1])); });
+      [[13.1, 29.95, 172.78], [16.5, 29.95, 172.78], [127.65, 29.95, 170.84], [128.13, 35.77, 165.02]].forEach(function (v) { box.appendChild(line("v", v[0], v[1], v[2])); });
+      [[-20.87, 35.77, 184.43], [-20.87, 57.61, 184.43], [-20.87, 173.13, 184.43], [-20.87, 194.97, 183.46]].forEach(function (v) { box.appendChild(line("h", v[0], v[1], v[2])); });
+      [[16.5, 35.77], [120.85, 35.77], [16.5, 50.82], [121.34, 173.13], [13.1, 188.17], [121.34, 188.17]].forEach(function (v) { box.appendChild(square(v[0], v[1])); });
     },
     edged: function (box) {
       [[7, 29.86, 172.78], [58.6, 29.86, 172.78], [83.84, 29.86, 172.78], [136.25, 29.86, 172.78]].forEach(function (v) { box.appendChild(line("v", v[0], v[1], v[2])); });
