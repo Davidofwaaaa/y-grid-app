@@ -24,7 +24,7 @@
     view.style.top = size.top + "px";
     view.style.width = size.width + "px";
     view.style.height = size.height + "px";
-    fitType();
+    paint();
   }
 
   function clamp(value) {
@@ -42,22 +42,43 @@
     word.style.marginRight = (-spacing) + "px";
   }
 
+  function narrow() {
+    var width = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+    return width <= 760;
+  }
+
   function fitType() {
+    if (narrow()) {
+      var size = 57.158;
+      var shown = specimen.querySelector(".word.is-on");
+      words().forEach(function (word) { styleWord(word, 0, size); });
+      var text = shown ? shown.textContent || "" : "";
+      var gaps = Math.max(1, text.length - 1);
+      var natural = shown ? shown.offsetWidth : 0;
+      var target = board.clientWidth - 28;
+      var spacing = natural ? ((target - natural) / gaps) * (kerning / 400) : 0;
+      words().forEach(function (word) { styleWord(word, spacing, size); });
+      return;
+    }
     var spacing = (kerning / 400) * TRACK;
     var size = 137.564;
     words().forEach(function (word) { styleWord(word, spacing, size); });
-    var shown = specimen.querySelector(".word.is-on");
+    var shownDesk = specimen.querySelector(".word.is-on");
     var available = board.clientWidth - 48;
-    if (shown && shown.offsetWidth > available && shown.offsetWidth > 0) {
-      var scale = available / shown.offsetWidth;
+    if (shownDesk && shownDesk.offsetWidth > available && shownDesk.offsetWidth > 0) {
+      var scale = available / shownDesk.offsetWidth;
       words().forEach(function (word) { styleWord(word, spacing * scale, size * scale); });
     }
   }
 
   function paint() {
     fitType();
-    kerningTrack.querySelector(".thumb").style.left = ((kerning - MIN) / (MAX - MIN) * 100) + "%";
-    weightTrack.querySelector(".thumb").style.left = ((weight - MIN) / (MAX - MIN) * 100) + "%";
+    var kernRatio = narrow() ? (kerning / 400) * (86 / 342) : (kerning - MIN) / (MAX - MIN);
+    var weightRatio = narrow() ? (weight / 400) * (86 / 342) : (weight - MIN) / (MAX - MIN);
+    kerningTrack.querySelector(".thumb").style.left = (kernRatio * 100) + "%";
+    weightTrack.querySelector(".thumb").style.left = (weightRatio * 100) + "%";
+    kerningTrack.style.setProperty("--fill", (kernRatio * 100) + "%");
+    weightTrack.style.setProperty("--fill", (weightRatio * 100) + "%");
     kerningTrack.setAttribute("aria-valuenow", String(Math.round(kerning)));
     weightTrack.setAttribute("aria-valuenow", String(Math.round(weight)));
     document.getElementById("kerning-value").textContent = String(Math.round(kerning));
@@ -67,7 +88,9 @@
   function fromPointer(track, event) {
     var rect = track.getBoundingClientRect();
     var ratio = rect.width ? (event.clientX - rect.left) / rect.width : 0;
-    return clamp(MIN + Math.max(0, Math.min(1, ratio)) * (MAX - MIN));
+    ratio = Math.max(0, Math.min(1, ratio));
+    if (narrow()) return clamp(ratio * 400 / (86 / 342));
+    return clamp(MIN + ratio * (MAX - MIN));
   }
 
   function drag(track, key, event) {

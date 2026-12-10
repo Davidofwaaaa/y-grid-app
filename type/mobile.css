@@ -1,3 +1,9 @@
+@font-face {
+  font-family: "YZY Round";
+  src: url("fonts/YZYMono-FormaRound.otf") format("opentype");
+  font-display: block;
+}
+
 /* Mobile frames are 390 wide. Desktop sheets stay as they are above 760. */
 
 @media (max-width: 760px) {
@@ -470,43 +476,79 @@
 
   /* Wordmark */
   .board { overflow: hidden; }
-  .pills {
-    left: 24px;
-    right: 24px;
+  .board .themes {
+    left: 50%;
+    right: auto;
+    top: 22px;
+    width: 19px;
+    height: 7.125px;
+    margin-left: -9.5px;
+  }
+  .board .terrain { top: 25px; right: 24px; width: 81px; height: 2px; }
+  .board .pills { display: none; }
+  .specimen {
     top: 126px;
-    width: auto;
-    transform: none;
+    bottom: 176px;
+    display: flex;
+    align-items: center;
     justify-content: flex-start;
-    gap: 12px;
+    padding-left: 24px;
   }
-  .pills button {
-    width: auto;
-    letter-spacing: 2px;
-    padding: 3px 12px 0;
+  .word {
+    font-family: "YZY Round", monospace;
+    line-height: 59.275px;
+    color: #0c0c0c;
   }
-  .specimen { top: 160px; bottom: 160px; }
+  html[data-theme="dark"] .word { color: #fff; }
   .controls {
     left: 24px;
     right: 24px;
-    bottom: 28px;
+    bottom: 30px;
     width: auto;
     height: auto;
     transform: none;
     flex-direction: column;
     align-items: stretch;
-    gap: 18px;
+    gap: 14px;
   }
   .slider {
     display: grid;
     grid-template-columns: 1fr auto;
     height: auto;
-    row-gap: 8px;
+    row-gap: 3px;
   }
-  .slider .name { width: auto; }
-  .slider .value { width: auto; margin: 0; text-align: right; }
+  .slider .name,
+  .slider .value {
+    width: auto;
+    margin: 0;
+    font-family: "YZY Round", monospace;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #0c0c0c;
+  }
+  .slider .value { letter-spacing: 0.8px; text-align: right; }
+  html[data-theme="dark"] .slider .name,
+  html[data-theme="dark"] .slider .value { color: #fff; }
   .slider .track {
     grid-column: 1 / -1;
     width: 100%;
     max-width: none;
+    height: 34px;
   }
+  .slider .track::before { top: 16px; height: 1px; background: #939393; }
+  .slider .track::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 16px;
+    height: 1px;
+    width: var(--fill, 25.15%);
+    background: #0c0c0c;
+  }
+  .slider .thumb { width: 14px; height: 14px; top: 9px; border: 0; background: #0c0c0c; }
+  html[data-theme="dark"] .slider .track::after,
+  html[data-theme="dark"] .slider .thumb { background: #fff; }
 }
