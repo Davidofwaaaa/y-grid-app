@@ -229,6 +229,12 @@
     font-size: 15px !important;
     line-height: 23px !important;
   }
+  #body0 .sample { letter-spacing: 0 !important; }
+  #body10 .sample { letter-spacing: -1.3px !important; }
+  #body22 .sample { letter-spacing: -2.86px !important; }
+  #wide0 .sample { letter-spacing: 0 !important; }
+  #wide10 .sample { letter-spacing: -1.5px !important; }
+  #wide22 .sample { letter-spacing: -3.3px !important; }
   #columns, #columns .rule { display: none; }
 
   #glyphs { margin: 48px 24px 0; }
@@ -462,64 +468,64 @@
     margin-bottom: 0;
     max-width: none;
   }
-  .sheet > :nth-child(1),
-  .sheet > :nth-child(2) {
+  body:has(.shot) .sheet > :nth-child(1),
+  body:has(.shot) .sheet > :nth-child(2) {
     width: calc(342 / 390 * 100%) !important;
     margin-left: calc(24 / 390 * 100%);
     aspect-ratio: 342 / 125.85601043701172;
   }
-  .sheet > :nth-child(1) { margin-top: calc(94 / 390 * 100%); }
-  .sheet > :nth-child(2) { margin-top: calc(34.144 / 390 * 100%); }
-  .sheet > :nth-child(3) {
+  body:has(.shot) .sheet > :nth-child(1) { margin-top: calc(94 / 390 * 100%); }
+  body:has(.shot) .sheet > :nth-child(2) { margin-top: calc(34.144 / 390 * 100%); }
+  body:has(.shot) .sheet > :nth-child(3) {
     width: calc(228 / 390 * 100%) !important;
     margin-left: calc(86 / 390 * 100%);
     margin-top: calc(92.144 / 390 * 100%);
     aspect-ratio: 228 / 341;
   }
-  .sheet > .crop:nth-child(3) img {
+  body:has(.shot) .sheet > .crop:nth-child(3) img {
     height: 99.85% !important;
     left: -11.56% !important;
     top: -0.01% !important;
     width: 111.53% !important;
   }
-  .sheet > :nth-child(4) {
+  body:has(.shot) .sheet > :nth-child(4) {
     width: calc(227 / 390 * 100%) !important;
     margin-left: calc(81 / 390 * 100%);
     margin-top: calc(138 / 390 * 100%);
     aspect-ratio: 227 / 316;
   }
-  .sheet > :nth-child(5) {
+  body:has(.shot) .sheet > :nth-child(5) {
     width: calc(218.33006286621094 / 390 * 100%) !important;
     margin-left: calc(86 / 390 * 100%);
     margin-top: calc(135 / 390 * 100%);
     aspect-ratio: 218.33006286621094 / 210.55789184570312;
   }
-  .sheet > :nth-child(6) {
+  body:has(.shot) .sheet > :nth-child(6) {
     width: calc(234.330078125 / 390 * 100%) !important;
     margin-left: calc(78 / 390 * 100%);
     margin-top: calc(133.44210815429688 / 390 * 100%);
     aspect-ratio: 234.330078125 / 201.65794372558594;
   }
-  .sheet > :nth-child(7) {
+  body:has(.shot) .sheet > :nth-child(7) {
     width: calc(207.57127380371094 / 390 * 100%) !important;
     margin-left: calc(91.37939453125 / 390 * 100%);
     margin-top: calc(172.34205627441406 / 390 * 100%);
     aspect-ratio: 207.57127380371094 / 274.22265625;
   }
-  .sheet > :nth-child(8) {
+  body:has(.shot) .sheet > :nth-child(8) {
     width: calc(207.5712890625 / 390 * 100%) !important;
     margin-left: calc(92.049072265625 / 390 * 100%);
     margin-top: calc(173.77734375 / 390 * 100%);
     aspect-ratio: 207.5712890625 / 273.4093322753906;
   }
-  .sheet > :nth-child(9),
-  .sheet > :nth-child(10) {
+  body:has(.shot) .sheet > :nth-child(9),
+  body:has(.shot) .sheet > :nth-child(10) {
     width: calc(342 / 390 * 100%) !important;
     margin-left: calc(24 / 390 * 100%);
     aspect-ratio: 1;
   }
-  .sheet > :nth-child(9) { margin-top: calc(172.5906677246094 / 390 * 100%); }
-  .sheet > :nth-child(10) {
+  body:has(.shot) .sheet > :nth-child(9) { margin-top: calc(172.5906677246094 / 390 * 100%); }
+  body:has(.shot) .sheet > :nth-child(10) {
     margin-top: calc(206 / 390 * 100%);
     margin-bottom: calc(197 / 390 * 100%);
   }
