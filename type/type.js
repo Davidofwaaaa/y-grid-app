@@ -36,10 +36,12 @@
   }
 
   function styleWord(word, spacing, size) {
+    word.style.fontWeight = weight;
     word.style.fontSize = size + "px";
     word.style.fontVariationSettings = '"wght" ' + weight;
     word.style.letterSpacing = spacing + "px";
     word.style.marginRight = (-spacing) + "px";
+    if (narrow()) word.style.lineHeight = (size * (59.275 / 57.158)) + "px";
   }
 
   function narrow() {
@@ -49,14 +51,21 @@
 
   function fitType() {
     if (narrow()) {
-      var size = 57.158;
       var shown = specimen.querySelector(".word.is-on");
-      words().forEach(function (word) { styleWord(word, 0, size); });
       var text = shown ? shown.textContent || "" : "";
       var gaps = Math.max(1, text.length - 1);
-      var natural = shown ? shown.offsetWidth : 0;
-      var target = board.clientWidth - 28;
-      var spacing = natural ? ((target - natural) / gaps) * (kerning / 400) : 0;
+      var base = 57.158;
+      words().forEach(function (word) { styleWord(word, 0, base); });
+      var natural = shown ? shown.offsetWidth : base;
+      var target = Math.max(1, board.clientWidth - 28);
+      var share = natural < target
+        ? (target - natural) / target
+        : 0;
+      var gapShare = Math.min(0.82, Math.max(0, (kerning / 400) * share));
+      if (natural >= target) gapShare = Math.min(0.82, Math.max(0, (kerning / 400 - 1) / (kerning / 400)));
+      var glyphWidth = target * (1 - gapShare);
+      var size = natural ? base * glyphWidth / natural : base;
+      var spacing = (target - glyphWidth) / gaps;
       words().forEach(function (word) { styleWord(word, spacing, size); });
       return;
     }
@@ -73,8 +82,8 @@
 
   function paint() {
     fitType();
-    var kernRatio = narrow() ? (kerning / 400) * (86 / 342) : (kerning - MIN) / (MAX - MIN);
-    var weightRatio = narrow() ? (weight / 400) * (86 / 342) : (weight - MIN) / (MAX - MIN);
+    var kernRatio = (kerning - MIN) / (MAX - MIN);
+    var weightRatio = (weight - MIN) / (MAX - MIN);
     kerningTrack.querySelector(".thumb").style.left = (kernRatio * 100) + "%";
     weightTrack.querySelector(".thumb").style.left = (weightRatio * 100) + "%";
     kerningTrack.style.setProperty("--fill", (kernRatio * 100) + "%");
@@ -89,7 +98,6 @@
     var rect = track.getBoundingClientRect();
     var ratio = rect.width ? (event.clientX - rect.left) / rect.width : 0;
     ratio = Math.max(0, Math.min(1, ratio));
-    if (narrow()) return clamp(ratio * 400 / (86 / 342));
     return clamp(MIN + ratio * (MAX - MIN));
   }
 
