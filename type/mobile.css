@@ -602,6 +602,7 @@
     gap: 11.86px;
     width: 341px;
     transform: none;
+    z-index: 5;
   }
   .board .pills button {
     width: 105.76px;
@@ -618,6 +619,7 @@
     bottom: 176px;
     display: block;
     padding: 0;
+    pointer-events: none;
   }
   .word {
     position: absolute;
