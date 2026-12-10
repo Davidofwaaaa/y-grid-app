@@ -8,17 +8,32 @@
 
 @media (max-width: 760px) {
   .bar {
-    height: auto;
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    z-index: 20;
+    height: 103px;
+    box-sizing: border-box;
     display: block;
     padding: 0;
+    background: var(--header);
+    border-bottom: 1px solid #ddd;
   }
+  html[data-theme="dark"] .bar { border-bottom-color: #2a2a2a; }
   .title {
-    position: static;
+    position: absolute;
+    left: 29px;
+    top: 20px;
     margin: 0;
-    padding: 20px 24px 16px 29px;
+    padding: 0;
+    height: 14px;
+    font-family: "YZY Round", monospace;
     font-size: 0;
     line-height: 14px;
+    color: #0b0b0b;
   }
+  html[data-theme="dark"] .title { color: #f4f4f4; }
   .title::after {
     content: "YZY Mono";
     font-size: 9px;
@@ -26,36 +41,68 @@
   }
   .themes {
     position: absolute;
-    right: 118px;
+    left: 186px;
+    right: auto;
     top: 22px;
-    left: auto;
-    width: 22px;
+    width: 19px;
+    height: 7.125px;
+    margin: 0;
   }
+  .theme {
+    width: 7.125px;
+    height: 7.125px;
+    background: #fff;
+    border: 1px solid #000;
+  }
+  .theme.is-dark { background: #000; }
+  html[data-theme="dark"] .theme { background: #000; border-color: #fff; }
+  html[data-theme="dark"] .theme.is-dark { background: #fff; }
   .nav {
-    position: static;
-    left: auto;
-    top: auto;
+    position: absolute;
+    left: 15px;
+    right: 15px;
+    top: 54px;
     width: auto;
     margin: 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
     height: 48px;
-    border-bottom: 1px solid #ddd;
+    display: grid;
+    grid-template-columns: 106.667px 106.667px 106.667px;
+    justify-content: space-between;
+    border: 0;
+    font-family: "YZY Round", monospace;
     font-size: 9px;
+    line-height: 14px;
     letter-spacing: 0.8px;
-    line-height: 48px;
   }
   .nav a,
   .nav span {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
     text-align: center;
+    color: #585858;
   }
-  .nav .is-current {
-    box-shadow: inset 0 -2px 0 currentColor;
+  .nav .is-current { color: #0b0b0b; }
+  .nav .is-current::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 40px;
+    height: 2px;
+    margin-left: -20px;
+    background: currentColor;
   }
+  html[data-theme="dark"] .nav a,
+  html[data-theme="dark"] .nav span { color: #a7a7a7; }
+  html[data-theme="dark"] .nav .is-current { color: #f4f4f4; }
   .terrain {
-    top: 26px;
-    right: 16px;
-    width: 83px;
+    top: 25px;
+    right: 24px;
+    width: 81px;
+    height: 2px;
   }
 
   .wrap {
@@ -548,15 +595,6 @@
 
   /* Wordmark */
   .board { overflow: hidden; }
-  .board .themes {
-    left: 50%;
-    right: auto;
-    top: 22px;
-    width: 19px;
-    height: 7.125px;
-    margin-left: -9.5px;
-  }
-  .board .terrain { top: 25px; right: 24px; width: 81px; height: 2px; }
   .board .pills {
     display: flex;
     left: 24px;
