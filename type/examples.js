@@ -17,6 +17,12 @@
   var sheet = document.getElementById("sheet");
   function fit() {
     var width = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+    if (width <= 760) {
+      sheet.style.transform = "none";
+      wrap.style.width = "100%";
+      wrap.style.height = "auto";
+      return;
+    }
     var scale = Math.min(1, width / 1728);
     sheet.style.transform = "scale(" + scale + ")";
     wrap.style.width = (1728 * scale) + "px";

@@ -1,0 +1,480 @@
+/* Mobile frames are 390 wide. Desktop sheets stay as they are above 760. */
+
+@media (max-width: 760px) {
+  .bar {
+    height: auto;
+    display: block;
+    padding: 0;
+  }
+  .title {
+    position: static;
+    margin: 0;
+    padding: 20px 24px 16px 29px;
+    font-size: 0;
+    line-height: 14px;
+  }
+  .title::after {
+    content: "YZY Mono";
+    font-size: 9px;
+    letter-spacing: 1.25px;
+  }
+  .themes {
+    position: absolute;
+    right: 118px;
+    top: 22px;
+    left: auto;
+    width: 22px;
+  }
+  .nav {
+    position: static;
+    left: auto;
+    top: auto;
+    width: auto;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    height: 48px;
+    border-bottom: 1px solid #ddd;
+    font-size: 9px;
+    letter-spacing: 0.8px;
+    line-height: 48px;
+  }
+  .nav a,
+  .nav span {
+    text-align: center;
+  }
+  .nav .is-current {
+    box-shadow: inset 0 -2px 0 currentColor;
+  }
+  .terrain {
+    top: 26px;
+    right: 16px;
+    width: 83px;
+  }
+
+  .wrap {
+    width: 100% !important;
+    height: auto !important;
+    margin: 0;
+    padding-top: 103px;
+  }
+  .sheet {
+    width: 100% !important;
+    height: auto !important;
+    transform: none !important;
+  }
+
+  /* Typeface */
+  .sheet > .ui:first-of-type { display: none; }
+  .sheet > * {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+  }
+  #hero {
+    display: grid;
+    grid-template-columns: 1.15fr 0.7fr 0.7fr;
+    gap: 6px 8px;
+    margin: 20px 24px 0;
+  }
+  #hero .sample {
+    position: static !important;
+    width: auto !important;
+    margin: 0 !important;
+    font-size: 11px !important;
+    line-height: 16px !important;
+    letter-spacing: 0 !important;
+  }
+  #hero .sample:nth-child(1) { grid-column: 1; grid-row: 1; }
+  #hero .sample:nth-child(2) { grid-column: 2 / 4; grid-row: 1; }
+  #hero .sample:nth-child(3) { grid-column: 2 / 4; grid-row: 2; }
+  #hero .sample:nth-child(4),
+  #hero .sample:nth-child(5),
+  #hero .sample:nth-child(6) { display: none; }
+  #hero .sample:nth-child(7) { grid-column: 1; grid-row: 3; }
+  #hero .sample:nth-child(8) { grid-column: 2; grid-row: 3; }
+  #hero .sample:nth-child(9) { grid-column: 3; grid-row: 3; }
+  #hero .sample:nth-child(10) { grid-column: 3; grid-row: 4; }
+  #hero .sample:nth-child(11) { grid-column: 1 / 3; grid-row: 4; }
+
+  .editor-box {
+    width: 100% !important;
+    height: 125px !important;
+    margin: 28px 0 0;
+    border-radius: 0;
+    overflow: hidden;
+  }
+  .editor {
+    left: 24px !important;
+    top: 28px !important;
+    max-width: calc(100% - 40px);
+    font-size: 27.45px !important;
+    line-height: 34px !important;
+    letter-spacing: 3.43px;
+  }
+  .caret { height: 28px; }
+  .editor-box .space {
+    left: 24px !important;
+    right: 24px;
+    top: auto !important;
+    bottom: 10px;
+    width: auto;
+    font-size: 6.8px;
+  }
+  .editor-box .space .line { flex: 1; width: auto; }
+
+  #display {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    margin: 28px 24px 0;
+  }
+  #display .ui,
+  #display .sample {
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    letter-spacing: 0 !important;
+  }
+  #display .ui { font-size: 8px !important; letter-spacing: 0.75px !important; margin-bottom: 8px !important; }
+  #display .sample { font-size: 64px !important; line-height: 73px !important; }
+  #display .sample:nth-child(5) {
+    display: flex !important;
+    justify-content: space-between;
+    height: 73px;
+  }
+  #display .sp { display: none; }
+  #display .sample:nth-child(6) {
+    position: absolute !important;
+    left: 50% !important;
+    top: auto !important;
+    bottom: 0;
+    width: auto !important;
+    height: 73px;
+    margin: 0 !important;
+    transform: translateX(-50%);
+  }
+
+  .sheet > .band:nth-of-type(2) {
+    width: 100% !important;
+    height: 204px !important;
+    left: 0 !important;
+    margin: 28px 0 0;
+  }
+  .sheet > .band:nth-of-type(3) { display: none; }
+  #season {
+    margin: -204px 0 0;
+    min-height: 204px;
+    padding: 36px 24px 16px;
+    z-index: 1;
+  }
+  #season .ui { display: none; }
+  #season .sample {
+    position: static !important;
+    width: auto !important;
+    margin: 0 !important;
+    text-align: left !important;
+    letter-spacing: -1.2px !important;
+  }
+  #season .sample:nth-of-type(1) { font-size: 33px !important; line-height: 43px !important; }
+  #season .sample:nth-of-type(2) {
+    font-size: 17px !important;
+    line-height: 22px !important;
+    letter-spacing: 1px !important;
+    margin-top: 8px !important;
+  }
+
+  #body0, #body10, #body22, #wide0, #wide10, #wide22 {
+    margin: 24px 24px 0;
+  }
+  #body0 .ui, #body10 .ui, #body22 .ui,
+  #wide0 .ui, #wide10 .ui, #wide22 .ui {
+    position: static !important;
+    font-size: 8px !important;
+    letter-spacing: 0.75px !important;
+    line-height: 15px !important;
+    margin: 0 0 8px;
+  }
+  #body0 .sample, #body10 .sample, #body22 .sample,
+  #wide0 .sample, #wide10 .sample, #wide22 .sample {
+    position: static !important;
+    width: auto !important;
+    margin: 0 !important;
+  }
+  #body0 .sample, #body10 .sample, #body22 .sample {
+    font-size: 13px !important;
+    line-height: 20px !important;
+  }
+  #wide0 .sample, #wide10 .sample, #wide22 .sample {
+    font-size: 15px !important;
+    line-height: 23px !important;
+  }
+  #columns, #columns .rule { display: none; }
+
+  #glyphs { margin: 48px 24px 0; }
+  #glyphs > .ui {
+    position: static !important;
+    font-size: 18px !important;
+    line-height: 20px !important;
+    letter-spacing: -0.65px !important;
+    text-align: left !important;
+    margin: 0 0 16px;
+  }
+  .overview { position: relative !important; left: auto !important; top: auto !important; }
+  .overview > div {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    margin: 0 0 20px;
+  }
+  .glyph-label {
+    grid-column: 1 / -1;
+    font-size: 8px;
+    letter-spacing: 0.75px;
+    margin: 0 0 8px;
+    text-transform: uppercase;
+  }
+  .cell {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    height: 55px;
+  }
+  .cell b { font-size: 23px; line-height: 30px; padding-top: 4px; }
+  .cell span { font-size: 8px; letter-spacing: 0; }
+
+  #sizes { margin: 36px 24px 0; }
+  #sizes > .ui {
+    position: static !important;
+    font-size: 18px !important;
+    letter-spacing: -0.65px !important;
+    text-align: left !important;
+    margin: 0 0 16px;
+  }
+  .sizes {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: auto !important;
+    height: auto !important;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .sizes .tag,
+  .sizes .block {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    width: auto !important;
+    margin: 0;
+  }
+  .sizes .tag { margin-top: 16px; font-size: 8px; letter-spacing: 0.75px; text-transform: uppercase; }
+  .sizes .block { overflow: hidden; white-space: pre; letter-spacing: -0.04em !important; }
+  .sizes .block:nth-child(2) { font-size: 30px !important; line-height: 39px !important; height: 39px; }
+  .sizes .block:nth-child(4) { font-size: 38px !important; line-height: 46px !important; height: 46px; }
+  .sizes .block:nth-child(6) { font-size: 46px !important; line-height: 55px !important; height: 55px; }
+  .sizes .block:nth-child(8) { font-size: 64px !important; line-height: 72px !important; height: 72px; }
+  .sizes .block:nth-child(10) { font-size: 70px !important; line-height: 78px !important; height: 78px; }
+
+  #index {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    column-gap: 10px;
+    margin: 40px 24px 0;
+  }
+  #index > * {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    width: auto !important;
+    margin: 0 !important;
+  }
+  #index > .ui:nth-child(1) {
+    grid-column: 1 / -1;
+    font-size: 18px !important;
+    letter-spacing: -0.65px !important;
+    margin-bottom: 12px !important;
+  }
+  #index > .ui:nth-child(2) { grid-column: 1 / -1; order: 1; font-size: 8px !important; letter-spacing: 0.75px !important; margin-top: 8px !important; }
+  #index > .ui:nth-child(4) { order: 2; font-size: 8px !important; }
+  #index > .ui:nth-child(5) { order: 3; font-size: 8px !important; }
+  #male-code { order: 4; font-size: 14px !important; line-height: 26px !important; }
+  #male-item { order: 5; font-size: 14px !important; line-height: 26px !important; }
+  #index > .ui:nth-child(3) { grid-column: 1 / -1; order: 6; font-size: 8px !important; letter-spacing: 0.75px !important; margin-top: 20px !important; }
+  #index > .ui:nth-child(6) { order: 7; font-size: 8px !important; }
+  #index > .ui:nth-child(7) { order: 8; font-size: 8px !important; }
+  #female-code { order: 9; font-size: 14px !important; line-height: 26px !important; }
+  #female-item { order: 10; font-size: 14px !important; line-height: 26px !important; }
+  #index > .ui:nth-child(14) { grid-column: 1 / -1; order: 11; font-size: 8px !important; letter-spacing: 0.75px !important; margin-top: 20px !important; }
+  #index > .ui:nth-child(15) { order: 12; font-size: 8px !important; }
+  #index > .ui:nth-child(16) { order: 13; font-size: 8px !important; }
+  #shared-code { order: 14; font-size: 14px !important; line-height: 26px !important; }
+  #shared-item { order: 15; font-size: 14px !important; line-height: 26px !important; }
+  #index > .ui:nth-child(12) {
+    grid-column: 1 / -1;
+    order: 16;
+    font-size: 8px !important;
+    letter-spacing: 0.75px !important;
+    margin-top: 24px !important;
+  }
+  #index > .sample:nth-child(13) {
+    grid-column: 1 / -1;
+    order: 17;
+    font-size: 22px !important;
+    line-height: 28px !important;
+    margin-top: 6px !important;
+  }
+
+  .letter-styles {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 40px 0 0;
+    padding-bottom: 24px;
+  }
+  .letter-styles > .ui {
+    position: static !important;
+    width: 100%;
+    text-align: left !important;
+    font-size: 18px !important;
+    letter-spacing: -0.65px !important;
+    margin: 0 24px 12px;
+  }
+  .modes {
+    position: static !important;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 18px;
+    margin: 0 24px 12px;
+  }
+  .lcol { position: relative; width: 33.33%; }
+  .lcuts {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    justify-content: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .lcuts button {
+    width: auto !important;
+    height: auto;
+    padding: 2px 6px 1px;
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+  .letter-styles .glyph {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    width: auto !important;
+    display: block;
+    font-size: 72px;
+    line-height: 95px;
+    text-align: center;
+  }
+  .lfollow { display: none !important; }
+  .diagram {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    flex: 0 0 1296px;
+    margin: 8px 0 0 12px;
+    transform-origin: top left;
+  }
+
+  .sheet > p.ui {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: auto !important;
+    text-align: left !important;
+    margin: 8px 24px 0;
+    font-size: 8px !important;
+    letter-spacing: 0.75px !important;
+  }
+  .sheet > p.ui:nth-of-type(2) {
+    font-size: 18px !important;
+    letter-spacing: -0.65px !important;
+    margin-top: 36px;
+  }
+  .sheet > .sample {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: auto !important;
+    text-align: left !important;
+    margin: 0 24px 12px;
+    font-size: 40px !important;
+    line-height: 48px !important;
+    letter-spacing: -1px !important;
+  }
+
+  /* Examples */
+  .sheet > .shot,
+  .sheet > .crop {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    display: block;
+    margin: 20px auto 0;
+  }
+  .sheet > .shot:nth-child(1),
+  .sheet > .shot:nth-child(2),
+  .sheet > .shot:nth-child(9),
+  .sheet > .shot:nth-child(10) {
+    width: calc(100% - 48px) !important;
+    height: auto !important;
+  }
+  .sheet > .crop:nth-child(3) { width: 58% !important; height: auto !important; aspect-ratio: 228 / 341; }
+  .sheet > .shot:nth-child(4) { width: 58% !important; height: auto !important; }
+  .sheet > .crop:nth-child(5),
+  .sheet > .crop:nth-child(6) { width: 60% !important; height: auto !important; aspect-ratio: 1 / 0.9; }
+  .sheet > .crop:nth-child(7),
+  .sheet > .crop:nth-child(8) { width: 54% !important; height: auto !important; aspect-ratio: 208 / 274; }
+  .sheet { padding-bottom: 48px; }
+
+  /* Wordmark */
+  .board { overflow: hidden; }
+  .pills {
+    left: 24px;
+    right: 24px;
+    top: 126px;
+    width: auto;
+    transform: none;
+    justify-content: flex-start;
+    gap: 12px;
+  }
+  .pills button {
+    width: auto;
+    letter-spacing: 2px;
+    padding: 3px 12px 0;
+  }
+  .specimen { top: 160px; bottom: 160px; }
+  .controls {
+    left: 24px;
+    right: 24px;
+    bottom: 28px;
+    width: auto;
+    height: auto;
+    transform: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+  .slider {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    height: auto;
+    row-gap: 8px;
+  }
+  .slider .name { width: auto; }
+  .slider .value { width: auto; margin: 0; text-align: right; }
+  .slider .track {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: none;
+  }
+}

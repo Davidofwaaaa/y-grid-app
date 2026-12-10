@@ -124,7 +124,7 @@
       height = rects[0].height / scale;
     }
     caret.style.left = (editor.offsetLeft + left + 6) + "px";
-    caret.style.top = (editor.offsetTop + top + height / 2 - 71) + "px";
+    caret.style.top = (editor.offsetTop + top + height / 2 - caret.offsetHeight / 2) + "px";
   }
   var limit = "JUNE 8, 1977".length;
   function editorText() {
@@ -187,6 +187,24 @@
   var sheet = document.getElementById("sheet");
   function fit() {
     var width = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+    var diagram = document.getElementById("diagram");
+    if (width <= 760) {
+      sheet.style.transform = "none";
+      wrap.style.width = "100%";
+      wrap.style.height = "auto";
+      if (diagram) {
+        var diagramScale = Math.max(0.2, (width - 24) / 1296);
+        diagram.style.transform = "scale(" + diagramScale + ")";
+        diagram.style.transformOrigin = "top left";
+        diagram.style.marginBottom = (980 * (diagramScale - 1)) + "px";
+      }
+      placeCaret();
+      return;
+    }
+    if (diagram) {
+      diagram.style.transform = "";
+      diagram.style.marginBottom = "";
+    }
     var scale = Math.min(1, width / 1728);
     sheet.style.transform = "scale(" + scale + ")";
     wrap.style.width = (1728 * scale) + "px";
