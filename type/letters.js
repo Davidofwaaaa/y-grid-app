@@ -75,41 +75,41 @@
     mark.style.top = y + "px";
     return mark;
   }
-  function tick(file, x, y, w, h) {
-    var img = document.createElement("img");
-    img.src = "assets/construction/strokes/" + file;
-    img.alt = "";
-    img.style.width = w + "px";
-    img.style.height = h + "px";
-    img.style.left = x + "px";
-    img.style.top = y + "px";
-    return img;
+  function diag(x1, y1, x2, y2) {
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "diag");
+    var minX = Math.min(x1, x2);
+    var minY = Math.min(y1, y2);
+    var w = Math.abs(x2 - x1);
+    var h = Math.abs(y2 - y1);
+    svg.setAttribute("viewBox", (minX - 1) + " " + (minY - 1) + " " + (w + 2) + " " + (h + 2));
+    svg.style.left = (minX - 1) + "px";
+    svg.style.top = (minY - 1) + "px";
+    svg.style.width = (w + 2) + "px";
+    svg.style.height = (h + 2) + "px";
+    var stroke = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    stroke.setAttribute("x1", x1);
+    stroke.setAttribute("y1", y1);
+    stroke.setAttribute("x2", x2);
+    stroke.setAttribute("y2", y2);
+    svg.appendChild(stroke);
+    return svg;
   }
   var marks = {
     round: function (box) {
-      [[6.69, 29.86, 172.78], [59, 29.86, 172.78], [83.35, 29.86, 172.78], [135.28, 29.86, 172.78]].forEach(function (v) { box.appendChild(line("v", v[0], v[1], v[2])); });
-      [[-21, 35.68, 184.43], [-21, 57.52, 184.43], [-21, 173.04, 184.43], [-21, 194.88, 183.46]].forEach(function (v) { box.appendChild(line("h", v[0], v[1], v[2])); });
-      box.appendChild(dot(6.69, 35.68, 4.37));
-      box.appendChild(dot(27.05, 35.68, 7.28));
-      box.appendChild(dot(107.65, 35.68, 7.28));
-      box.appendChild(dot(130.91, 35.68, 4.37));
-      box.appendChild(dot(59.11, 188.08, 6.8));
-      box.appendChild(dot(76.56, 188.08, 6.8));
+      [[6.04, 29.63, 172.78], [58.81, 29.63, 172.78], [83.38, 29.63, 172.78], [135.78, 29.63, 172.78]].forEach(function (v) { box.appendChild(line("v", v[0], v[1], v[2])); });
+      [[-21.83, 35.52, 186.07], [-21.83, 57.36, 186.07], [-21.83, 172.87, 186.07], [-21.83, 194.71, 185.09]].forEach(function (v) { box.appendChild(line("h", v[0], v[1], v[2])); });
+      [[6.1, 35.44, 4.41], [26.64, 35.43, 7.34], [107.96, 35.43, 7.34], [131.43, 35.44, 4.41], [58.99, 187.82, 6.86], [76.59, 187.82, 6.86]].forEach(function (v) { box.appendChild(dot(v[0], v[1], v[2])); });
     },
     sharp: function (box) {
-      [[13.1, 29.95, 172.78], [16.5, 29.95, 172.78], [127.65, 29.95, 170.84], [128.13, 35.77, 165.02]].forEach(function (v) { box.appendChild(line("v", v[0], v[1], v[2])); });
-      [[-20.87, 35.77, 184.43], [-20.87, 57.61, 184.43], [-20.87, 173.13, 184.43], [-20.87, 194.97, 183.46]].forEach(function (v) { box.appendChild(line("h", v[0], v[1], v[2])); });
-      [[16.5, 35.77], [120.85, 35.77], [16.5, 50.82], [121.34, 173.13], [13.1, 188.17], [121.34, 188.17]].forEach(function (v) { box.appendChild(square(v[0], v[1])); });
+      [[13.04, 29.61, 172.8], [16.44, 29.61, 11.65], [16.44, 29.61, 172.8], [127.6, 29.61, 170.86], [128.09, 35.43, 165.04]].forEach(function (v) { box.appendChild(line("v", v[0], v[1], v[2])); });
+      [[-20.88, 35.49, 184.46], [-20.88, 57.34, 184.46], [-20.88, 172.86, 184.46], [-20.88, 194.71, 183.49]].forEach(function (v) { box.appendChild(line("h", v[0], v[1], v[2])); });
+      [[16.5, 35.43], [120.87, 35.43], [16.5, 50.48], [121.35, 172.8], [13.1, 187.85], [121.35, 187.85]].forEach(function (v) { box.appendChild(square(v[0], v[1])); });
     },
     edged: function (box) {
-      [[7, 29.86, 172.78], [58.6, 29.86, 172.78], [83.84, 29.86, 172.78], [136.25, 29.86, 172.78]].forEach(function (v) { box.appendChild(line("v", v[0], v[1], v[2])); });
-      [[-21, 35.68, 184.43], [-21, 194.88, 184.43]].forEach(function (v) { box.appendChild(line("h", v[0], v[1], v[2])); });
-      box.appendChild(tick("line49.svg", 4, 29.72, 8.74, 15.75));
-      box.appendChild(tick("line52.svg", 129.94, 29.72, 8.74, 15.75));
-      box.appendChild(tick("line50.svg", 24.43, 31.8, 15.78, 9.46));
-      box.appendChild(tick("line51.svg", 101.79, 31.8, 15.78, 9.46));
-      box.appendChild(tick("line53.svg", 53.74, 186.63, 12.76, 12.76));
-      box.appendChild(tick("line54.svg", 76.07, 186.71, 12.93, 12.6));
+      [[6.94, 29.63, 172.78], [58.53, 29.63, 172.78], [83.77, 29.63, 172.78], [136.19, 29.63, 172.78]].forEach(function (v) { box.appendChild(line("v", v[0], v[1], v[2])); });
+      [[-21, 35.52, 184.43], [-21, 194.71, 184.43]].forEach(function (v) { box.appendChild(line("h", v[0], v[1], v[2])); });
+      [[4, 45.13, 12.73, 29.6], [138.67, 45.13, 129.94, 29.6], [39.91, 41.04, 24.74, 31.57], [102.09, 41.04, 117.26, 31.57], [66.34, 199.16, 53.9, 186.4], [76.23, 199.07, 88.83, 186.48]].forEach(function (v) { box.appendChild(diag(v[0], v[1], v[2], v[3])); });
     }
   };
   root.querySelectorAll(".lcol").forEach(paintColumn);

@@ -485,6 +485,10 @@
   .mbuild .c { position: absolute; display: block; border-radius: 50%; background: #d0d0d0; box-sizing: border-box; }
   .mbuild .sq { position: absolute; display: block; width: 6.8px; height: 6.8px; box-sizing: border-box; background: #d9d9d9; border: 0.25px dashed #000; }
   .mbuild img { position: absolute; display: block; max-width: none; }
+  .mbuild { color: #000; }
+  .mbuild .diag { position: absolute; overflow: visible; }
+  .mbuild .diag line { stroke: currentColor; stroke-width: 0.25; }
+  html[data-theme="dark"] .mbuild { color: #fff; }
   html[data-theme="dark"] .mbuild .v,
   html[data-theme="dark"] .mbuild .h { background: #fff; }
   html[data-theme="dark"] .mbuild .sq { border-color: #fff; }
