@@ -3,11 +3,29 @@
   if (!root) return;
   var FONTS = { round: "YZY Round", sharp: "YZY Sharp", edged: "YZY Edged" };
 
+  function letterOf(col) {
+    var mob = col.querySelector(".glyph.mob");
+    return (mob || col.querySelector(".glyph")).textContent;
+  }
+  function diagramFor(col) {
+    var cut = col.dataset.cut;
+    var letter = letterOf(col);
+    if (letter === "Y" && (cut === "round" || cut === "edged")) return cut;
+    if (letter === "Z" && cut === "sharp") return "sharp";
+    return "";
+  }
   function paintColumn(col) {
     var face = '"' + FONTS[col.dataset.cut] + '", monospace';
     col.querySelectorAll(".glyph").forEach(function (node) {
       node.style.fontFamily = face;
     });
+    var box = col.querySelector(".mbuild");
+    if (!box || !marks) return;
+    var mark = diagramFor(col);
+    if (box.dataset.shown === mark) return;
+    box.dataset.shown = mark;
+    box.replaceChildren();
+    if (marks[mark]) marks[mark](box);
   }
 
   root.querySelectorAll(".lcol").forEach(function (col) {
@@ -94,9 +112,7 @@
       box.appendChild(tick("line54.svg", 76.07, 186.71, 12.93, 12.6));
     }
   };
-  root.querySelectorAll(".mbuild").forEach(function (box) {
-    if (marks[box.dataset.mark]) marks[box.dataset.mark](box);
-  });
+  root.querySelectorAll(".lcol").forEach(paintColumn);
 
   root.querySelectorAll(".modes button").forEach(function (button) {
     button.addEventListener("click", function () {
