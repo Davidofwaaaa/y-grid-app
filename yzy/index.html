@@ -2072,7 +2072,7 @@ input:focus-visible {
 
   function glyphFit(g) {
     var pts = (g.samples || g.poly).slice();
-    if (!shapeOnly) pts = pts.concat(g.guidePts || []);
+    if (!shapeOnly && build !== "2") pts = pts.concat(g.guidePts || []);
     return bounds(pts);
   }
 
@@ -2166,7 +2166,9 @@ input:focus-visible {
   }
 
   function frameOf(g, extra) {
-    var pts = (g.samples || g.poly).slice().concat(g.guidePts || []);
+    var pts = (g.samples || g.poly).slice();
+    if (build !== "2") pts = pts.concat(g.guidePts || []);
+    else pts.push(v2Marks(g).top);
     if (extra && extra.length) pts = pts.concat(extra);
     var b = bounds(pts);
     var span = Math.max(b.maxX - b.minX, b.maxY - b.minY, 1);
@@ -2261,10 +2263,6 @@ input:focus-visible {
     var stemAxis = axis(-Math.PI / 2, stem, jointR * 0.8, 1.03);
     arms.forEach(function (item) { guidePts.push(item.near, item.far); });
     guidePts.push(stemAxis.near, stemAxis.far);
-    var capY = Math.max(leftTip.y, rightTip.y);
-    var v2Top = { x: 0, y: capY + length * 0.12 };
-    var v2Bot = { x: 0, y: bottomTip.y - stem * 0.06 };
-    guidePts.push(v2Top, v2Bot);
     return {
       poly: poly,
       edges: edges,
@@ -2275,8 +2273,6 @@ input:focus-visible {
       arms: arms,
       stemAxis: stemAxis,
       crotch: crotch,
-      v2Top: v2Top,
-      v2Bot: v2Bot,
       leftTip: leftTip,
       rightTip: rightTip,
       bottomTip: bottomTip,
@@ -2919,13 +2915,27 @@ input:focus-visible {
     }
   }
 
+  // 2.0 sits on the drawn letter: a square on the crotch, and a hairline
+  // from just above the arms to the bottom of the stem.
+  function v2Marks(g) {
+    var ink = bounds(g.samples || g.poly);
+    var letterH = Math.max(ink.maxY - ink.minY, 1);
+    var crotch = g.crotch || { x: 0, y: ink.maxY - letterH * 0.35 };
+    return {
+      top: { x: 0, y: ink.maxY + letterH * 0.055 },
+      bot: { x: 0, y: ink.minY },
+      side: Math.max((g.jointR || 0) * 2, letterH * 0.12),
+      crotch: crotch
+    };
+  }
+
   function paintV2(painter, g, sw) {
-    if (layerOn("jn") && g.crotch) {
-      var side = Math.max(g.jointR * 1.15, Math.max(g.length, g.stem) * 0.045);
-      painter.rect(g.crotch.x - side / 2, g.crotch.y - side / 2, side, side, RED);
+    var mark = v2Marks(g);
+    if (layerOn("jn") && mark.crotch) {
+      painter.rect(mark.crotch.x - mark.side / 2, mark.crotch.y - mark.side / 2, mark.side, mark.side, RED);
     }
-    if (layerOn("axstem") && g.v2Top && g.v2Bot) {
-      painter.line(g.v2Top, g.v2Bot, INK, Math.max(sw * 1.8, 0.8), null);
+    if (layerOn("axstem")) {
+      painter.line(mark.top, mark.bot, INK, Math.max(sw * 1.8, 0.8), null);
     }
   }
 
