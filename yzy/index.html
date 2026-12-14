@@ -2513,6 +2513,11 @@ input:focus-visible {
       return { r: 0, follow: false };
     });
     var shaped = filletPolygon(sketch, asks, ids);
+    var grown = offsetOutline(shaped.segs, Math.max(0, p.offset || 0), shaped.samples, p.r3On ? p.r3 : 0);
+    var shapeCmds = grown ? grown.cmds : shaped.cmds;
+    var shapeSamples = grown ? grown.samples : shaped.samples;
+    var circles = shaped.circles.slice();
+    if (grown) circles = circles.concat(grown.marks || []);
     var anchors = [];
     function pushPair(limb, role, along, sign) {
       var a = side(limb, along, sign);
@@ -2535,15 +2540,15 @@ input:focus-visible {
       poly: sketch,
       edges: [],
       cuts: [],
-      circles: shaped.circles,
-      offsetSegs: null,
+      circles: circles,
+      offsetSegs: grown ? grown.segs : null,
       cornerIds: ids,
       arms: [],
       stemAxis: { near: { x: 0, y: 0 }, far: { x: 0, y: -p.stem } },
       crotch: { x: 0, y: 0 },
       jointR: radius,
-      shape: shaped.cmds,
-      samples: shaped.samples,
+      shape: shapeCmds,
+      samples: shapeSamples,
       guidePts: [],
       length: p.length,
       stem: p.stem,
@@ -3469,6 +3474,16 @@ input:focus-visible {
         var grown = extend(g.sketch[i], g.sketch[(i + 1) % g.sketch.length], 0.1);
         painter.line(grown[0], grown[1], EDGE, sw, null);
       }
+    }
+    if (layerOn("gd") && g.offsetSegs) {
+      g.offsetSegs.forEach(function (seg) {
+        if (seg.k === "L") {
+          var projected = extend(seg.a, seg.b, 0.16);
+          painter.line(projected[0], projected[1], INK, sw, null);
+        } else {
+          painter.stroke(arcCmds(seg), INK, sw);
+        }
+      });
     }
     if (layerOn("gd") && g.pairs) {
       ["L", "R", "S"].forEach(function (key) {
