@@ -1096,23 +1096,40 @@ input:focus-visible {
           </div>
           <p class="readout" id="joint-readout">JOINT 0</p>
 
+          <div class="param v2-only" data-param="v2-link" hidden>
+            <div class="field-row">
+              <label for="v2-link">PAIRS</label>
+              <span class="row-end">
+                <button type="button" class="lock" id="v2-link" aria-pressed="true" aria-label="Lock pairs"><span class="lock-shackle" aria-hidden="true"></span><span class="lock-body" aria-hidden="true"></span></button>
+              </span>
+            </div>
+          </div>
           <div class="param v2-only" data-param="arm-in" hidden>
             <div class="field-row">
               <label for="arm-in">ARM PAIR</label>
               <span class="row-end">
-                <input id="arm-in" type="number" min="20" max="900" step="1" value="273" autocomplete="off">
+                <input id="arm-in" type="number" min="20" max="900" step="1" value="268" autocomplete="off">
               </span>
             </div>
-            <input id="arm-in-range" type="range" min="20" max="900" step="1" value="273" aria-label="Arm anchor pair">
+            <input id="arm-in-range" type="range" min="20" max="900" step="1" value="268" aria-label="Arm anchor pair">
+          </div>
+          <div class="param v2-only v2-split" data-param="right-in" hidden>
+            <div class="field-row">
+              <label for="right-in">RIGHT PAIR</label>
+              <span class="row-end">
+                <input id="right-in" type="number" min="20" max="900" step="1" value="268" autocomplete="off">
+              </span>
+            </div>
+            <input id="right-in-range" type="range" min="20" max="900" step="1" value="268" aria-label="Right arm anchor pair">
           </div>
           <div class="param v2-only" data-param="stem-in" hidden>
             <div class="field-row">
               <label for="stem-in">STEM PAIR</label>
               <span class="row-end">
-                <input id="stem-in" type="number" min="20" max="900" step="1" value="273" autocomplete="off">
+                <input id="stem-in" type="number" min="20" max="900" step="1" value="268" autocomplete="off">
               </span>
             </div>
-            <input id="stem-in-range" type="range" min="20" max="900" step="1" value="273" aria-label="Stem anchor pair">
+            <input id="stem-in-range" type="range" min="20" max="900" step="1" value="268" aria-label="Stem anchor pair">
           </div>
           <div class="param v2-only" data-param="arm-w" hidden>
             <div class="field-row">
@@ -1123,6 +1140,15 @@ input:focus-visible {
             </div>
             <input id="arm-w-range" type="range" min="16" max="900" step="1" value="160" aria-label="Arm pair width">
           </div>
+          <div class="param v2-only v2-split" data-param="right-w" hidden>
+            <div class="field-row">
+              <label for="right-w">RIGHT WIDTH</label>
+              <span class="row-end">
+                <input id="right-w" type="number" min="16" max="900" step="1" value="160" autocomplete="off">
+              </span>
+            </div>
+            <input id="right-w-range" type="range" min="16" max="900" step="1" value="160" aria-label="Right arm pair width">
+          </div>
           <div class="param v2-only" data-param="stem-w" hidden>
             <div class="field-row">
               <label for="stem-w">STEM WIDTH</label>
@@ -1131,6 +1157,38 @@ input:focus-visible {
               </span>
             </div>
             <input id="stem-w-range" type="range" min="16" max="900" step="1" value="160" aria-label="Stem pair width">
+          </div>
+          <div class="param v2-only" data-param="v2-corners" hidden>
+            <div class="field-row">
+              <label for="v2-corner-link">OUTER RADIUS</label>
+              <span class="row-end">
+                <button type="button" class="lock" id="v2-corner-link" aria-pressed="true" aria-label="Lock outer radii"><span class="lock-shackle" aria-hidden="true"></span><span class="lock-body" aria-hidden="true"></span></button>
+              </span>
+            </div>
+          </div>
+          <div class="param v2-only v2-corner" data-param="c-L-0" hidden>
+            <div class="field-row"><label for="c-L-0">L END 1</label><span class="row-end"><input id="c-L-0" type="number" min="0" max="400" step="0.1" value="0" autocomplete="off"></span></div>
+            <input id="c-L-0-range" type="range" min="0" max="200" step="0.1" value="0" aria-label="Left end radius 1">
+          </div>
+          <div class="param v2-only v2-corner" data-param="c-L-1" hidden>
+            <div class="field-row"><label for="c-L-1">L END 2</label><span class="row-end"><input id="c-L-1" type="number" min="0" max="400" step="0.1" value="0" autocomplete="off"></span></div>
+            <input id="c-L-1-range" type="range" min="0" max="200" step="0.1" value="0" aria-label="Left end radius 2">
+          </div>
+          <div class="param v2-only v2-corner" data-param="c-R-0" hidden>
+            <div class="field-row"><label for="c-R-0">R END 1</label><span class="row-end"><input id="c-R-0" type="number" min="0" max="400" step="0.1" value="0" autocomplete="off"></span></div>
+            <input id="c-R-0-range" type="range" min="0" max="200" step="0.1" value="0" aria-label="Right end radius 1">
+          </div>
+          <div class="param v2-only v2-corner" data-param="c-R-1" hidden>
+            <div class="field-row"><label for="c-R-1">R END 2</label><span class="row-end"><input id="c-R-1" type="number" min="0" max="400" step="0.1" value="0" autocomplete="off"></span></div>
+            <input id="c-R-1-range" type="range" min="0" max="200" step="0.1" value="0" aria-label="Right end radius 2">
+          </div>
+          <div class="param v2-only v2-corner" data-param="c-S-0" hidden>
+            <div class="field-row"><label for="c-S-0">S END 1</label><span class="row-end"><input id="c-S-0" type="number" min="0" max="400" step="0.1" value="0" autocomplete="off"></span></div>
+            <input id="c-S-0-range" type="range" min="0" max="200" step="0.1" value="0" aria-label="Stem end radius 1">
+          </div>
+          <div class="param v2-only v2-corner" data-param="c-S-1" hidden>
+            <div class="field-row"><label for="c-S-1">S END 2</label><span class="row-end"><input id="c-S-1" type="number" min="0" max="400" step="0.1" value="0" autocomplete="off"></span></div>
+            <input id="c-S-1-range" type="range" min="0" max="200" step="0.1" value="0" aria-label="Stem end radius 2">
           </div>
         </div>
         <details class="param-fold">
@@ -1527,8 +1585,11 @@ input:focus-visible {
   var mode = "grid";
   var build = "1";
   var taper = { L: null, R: null, S: null };
-  var v2In = { arm: 0.61, stem: 0.61 };
-  var v2Half = { arm: 80, stem: 80 };
+  var v2In = { L: 0.61, R: 0.61, S: 0.61 };
+  var v2Half = { L: 80, R: 80, S: 80 };
+  var v2Corner = { L: [0, 0], R: [0, 0], S: [0, 0] };
+  var v2Link = true;
+  var v2CornerLink = true;
   var v2Base = null;
   var v2Live = null;
   var V2_PRESET = { arm: 45, length: 440, stem: 440, r1: 80 };
@@ -1676,35 +1737,82 @@ input:focus-visible {
     });
   });
 
-  ["arm-in", "stem-in"].forEach(function (id) {
+  [["arm-in", "L", "length"], ["right-in", "R", "length"], ["stem-in", "S", "stem"]].forEach(function (spec) {
     function apply(value) {
-      var far = id === "arm-in" ? readNum("length") : readNum("stem");
-      v2In[id === "arm-in" ? "arm" : "stem"] = clamp(value / Math.max(far, 1), 0.05, 0.98);
+      setV2Frac(spec[1], value / Math.max(readNum(spec[2]), 1));
       draw();
     }
-    document.getElementById(id).addEventListener("input", function () {
-      document.getElementById(id + "-range").value = document.getElementById(id).value;
-      apply(parseFloat(document.getElementById(id).value));
+    var node = document.getElementById(spec[0]);
+    var range = document.getElementById(spec[0] + "-range");
+    node.addEventListener("input", function () {
+      range.value = node.value;
+      apply(parseFloat(node.value));
     });
-    document.getElementById(id + "-range").addEventListener("input", function (event) {
-      document.getElementById(id).value = event.target.value;
-      apply(parseFloat(event.target.value));
+    range.addEventListener("input", function () {
+      node.value = range.value;
+      apply(parseFloat(range.value));
     });
   });
 
-  ["arm-w", "stem-w"].forEach(function (id) {
+  [["arm-w", "L"], ["right-w", "R"], ["stem-w", "S"]].forEach(function (spec) {
     function apply(value) {
-      v2Half[id === "arm-w" ? "arm" : "stem"] = clamp(value / 2, 4, 800);
+      setV2Half(spec[1], value / 2);
       draw();
     }
-    document.getElementById(id).addEventListener("input", function () {
-      document.getElementById(id + "-range").value = document.getElementById(id).value;
-      apply(parseFloat(document.getElementById(id).value));
+    var node = document.getElementById(spec[0]);
+    var range = document.getElementById(spec[0] + "-range");
+    node.addEventListener("input", function () {
+      range.value = node.value;
+      apply(parseFloat(node.value));
     });
-    document.getElementById(id + "-range").addEventListener("input", function (event) {
-      document.getElementById(id).value = event.target.value;
-      apply(parseFloat(event.target.value));
+    range.addEventListener("input", function () {
+      node.value = range.value;
+      apply(parseFloat(range.value));
     });
+  });
+
+  ["L", "R", "S"].forEach(function (limb) {
+    [0, 1].forEach(function (index) {
+      var id = "c-" + limb + "-" + index;
+      function apply(value) {
+        v2Corner[limb][index] = clamp(value, 0, 400);
+        if (!radiusToggleOn("r3")) {
+          var box = document.getElementById("r3-on");
+          if (box) box.checked = true;
+          syncRadiusToggle("r3", false);
+        }
+        draw();
+      }
+      var node = document.getElementById(id);
+      var range = document.getElementById(id + "-range");
+      node.addEventListener("input", function () {
+        range.value = node.value;
+        apply(parseFloat(node.value));
+      });
+      range.addEventListener("input", function () {
+        node.value = range.value;
+        apply(parseFloat(range.value));
+      });
+    });
+  });
+
+  document.getElementById("v2-link").addEventListener("click", function () {
+    v2Link = !v2Link;
+    if (v2Link) {
+      v2In.R = v2In.S = v2In.L;
+      v2Half.R = v2Half.S = v2Half.L;
+    }
+    applyV2Chrome();
+    draw();
+  });
+  document.getElementById("v2-corner-link").addEventListener("click", function () {
+    v2CornerLink = !v2CornerLink;
+    if (!v2CornerLink) {
+      var seed = radiusToggleOn("r3") ? Math.max(0, readNum("r3")) : 0;
+      ["L", "R", "S"].forEach(function (limb) { v2Corner[limb] = [seed, seed]; });
+    }
+    applyV2Chrome();
+    draw();
   });
 
   ["r2", "r3"].forEach(function (key) {
@@ -1999,7 +2107,6 @@ input:focus-visible {
     var radius = Math.max(readNum("r1"), 1);
     var far = limb.far;
     var near = limb.near;
-    var key = limbKey === "S" ? "stem" : "arm";
     if (!anchorDrag.mode) {
       var slide = Math.abs(along - anchorDrag.along0);
       var gap = Math.abs(across - anchorDrag.across0);
@@ -2007,8 +2114,8 @@ input:focus-visible {
       anchorDrag.mode = gap > slide ? "width" : "slide";
     }
     if (anchorDrag.mode === "width") {
-      if (role === "out") v2Half[key] = clamp(across, 4, 800);
-      else v2Half[key] = clamp(tangentHalf(far, near, across, radius), 4, 800);
+      var solved = role === "out" ? across : tangentHalf(far, near, across, radius);
+      setV2Half(limbKey, solved);
       return;
     }
     if (role === "out") {
@@ -2020,9 +2127,9 @@ input:focus-visible {
       }
       return;
     }
-    along = clamp(along, Math.max(radius + 12, 16), far - 12);
-    if (limbKey === "S") v2In.stem = along / Math.max(far, 1);
-    else v2In.arm = along / Math.max(readNum("length"), 1);
+    var touchAt = touchLocal(far, Math.max(v2Half[limbKey], 4), radius).along;
+    along = clamp(along, Math.max(touchAt + 8, 16), far - 12);
+    setV2Frac(limbKey, along / Math.max(far, 1));
   }
 
   stage.addEventListener("pointerdown", function (event) {
@@ -2058,7 +2165,7 @@ input:focus-visible {
   });
 
   initLocks();
-  draw();
+  setBuild("2");
 
   function loadLocks() {
     try {
@@ -2205,8 +2312,33 @@ input:focus-visible {
     build = going;
     document.getElementById("build-1").setAttribute("aria-pressed", build === "1" ? "true" : "false");
     document.getElementById("build-2").setAttribute("aria-pressed", build === "2" ? "true" : "false");
-    document.querySelectorAll(".v2-only").forEach(function (node) { node.hidden = build !== "2"; });
+    applyV2Chrome();
     draw();
+  }
+
+  function setV2Frac(key, frac) {
+    frac = clamp(frac, 0.05, 0.98);
+    if (v2Link) v2In.L = v2In.R = v2In.S = frac;
+    else v2In[key] = frac;
+  }
+
+  function setV2Half(key, half) {
+    half = clamp(half, 4, 800);
+    if (v2Link) v2Half.L = v2Half.R = v2Half.S = half;
+    else v2Half[key] = half;
+  }
+
+  function applyV2Chrome() {
+    var on = build === "2";
+    document.querySelectorAll(".v2-only").forEach(function (node) {
+      if (node.classList.contains("v2-split")) node.hidden = !on || v2Link;
+      else if (node.classList.contains("v2-corner")) node.hidden = !on || v2CornerLink;
+      else node.hidden = !on;
+    });
+    var link = document.getElementById("v2-link");
+    if (link) link.setAttribute("aria-pressed", v2Link ? "true" : "false");
+    var corners = document.getElementById("v2-corner-link");
+    if (corners) corners.setAttribute("aria-pressed", v2CornerLink ? "true" : "false");
   }
 
   function setMode(next) {
@@ -2409,45 +2541,57 @@ input:focus-visible {
     return { view: round(x) + " " + round(y) + " " + round(w) + " " + round(h), w: w, h: h, x: x, yTop: b.maxY + pad, minX: b.minX, minY: b.minY, maxX: b.maxX, maxY: b.maxY };
   }
 
-  // 2.0 keeps a flat end on each limb. The distance between a pair is the
-  // end width. Each side is the tangent from that end to the joint circle,
-  // so a wider or narrower pair slants the limb toward the radius.
-  function v2Station(frac, far, radius) {
-    var lo = Math.max(radius + 12, 16);
-    var hi = Math.max(lo + 8, far - Math.max(radius * 0.5, 10));
+  // 2.0 draws each limb side as a tangent that meets the joint circle.
+  // The outline follows the circle from one tangent to the next, so a limb
+  // does not bridge across to the neighbouring limb.
+  function touchLocal(L, w, radius) {
+    var d2 = L * L + w * w;
+    if (d2 <= radius * radius + 1e-4) return { along: 0, across: w };
+    var a = (radius * radius) / d2;
+    var b = (radius * Math.sqrt(d2 - radius * radius)) / d2;
+    return { along: a * L - b * w, across: a * w + b * L };
+  }
+
+  function v2Station(frac, far, radius, half) {
+    var touch = touchLocal(far, Math.max(half || radius, 4), radius).along;
+    var lo = Math.max(touch + 8, 16);
+    var hi = Math.max(lo + 8, far - 10);
     return clamp(frac * far, lo, hi);
   }
 
   function tangentHalf(at, throughAlong, throughHalf, radius) {
-    var L = throughAlong;
-    var w = throughHalf;
-    var d2 = L * L + w * w;
-    if (d2 <= radius * radius + 1e-4) return w;
-    var a = (radius * radius) / d2;
-    var b = (radius * Math.sqrt(d2 - radius * radius)) / d2;
-    var tx = a * L - b * w;
-    var ty = a * w + b * L;
-    var dAlong = tx - L;
-    if (Math.abs(dAlong) < 1e-6) return w;
-    var t = (at - L) / dAlong;
-    return w + t * (ty - w);
+    var hit = touchLocal(throughAlong, throughHalf, radius);
+    var dAlong = hit.along - throughAlong;
+    if (Math.abs(dAlong) < 1e-6) return throughHalf;
+    var t = (at - throughAlong) / dAlong;
+    return throughHalf + t * (hit.across - throughHalf);
   }
 
   function syncV2Fields(p) {
     var radius = Math.max(p.r1, 1);
-    [
-      ["arm-in", v2Station(v2In.arm, p.length, radius), p.length],
-      ["stem-in", v2Station(v2In.stem, p.stem, radius), p.stem],
-      ["arm-w", v2Half.arm * 2, 900],
-      ["stem-w", v2Half.stem * 2, 900]
-    ].forEach(function (item) {
+    var rows = [
+      ["arm-in", v2Station(v2In.L, p.length, radius, v2Half.L), p.length],
+      ["stem-in", v2Station(v2In.S, p.stem, radius, v2Half.S), p.stem],
+      ["arm-w", v2Half.L * 2, 900],
+      ["stem-w", v2Half.S * 2, 900]
+    ];
+    if (!v2Link) {
+      rows.push(["right-in", v2Station(v2In.R, p.length, radius, v2Half.R), p.length]);
+      rows.push(["right-w", v2Half.R * 2, 900]);
+    }
+    ["L", "R", "S"].forEach(function (limb) {
+      [0, 1].forEach(function (index) {
+        rows.push(["c-" + limb + "-" + index, v2Corner[limb][index], 400]);
+      });
+    });
+    rows.forEach(function (item) {
       var node = document.getElementById(item[0]);
       var range = document.getElementById(item[0] + "-range");
       if (!node || !range) return;
-      var shown = format(item[1], 0);
-      var hi = Math.max(item[2] - (item[0].indexOf("-w") === -1 ? 8 : 0), 24);
+      var shown = format(item[1], item[0].indexOf("c-") === 0 ? 1 : 0);
+      var hi = item[0].indexOf("-w") === -1 && item[0].indexOf("c-") !== 0 ? Math.max(item[2] - 8, 24) : item[2];
       node.max = String(hi);
-      range.max = String(hi);
+      range.max = String(Math.min(hi, item[0].indexOf("c-") === 0 ? 200 : hi));
       if (document.activeElement !== node && document.activeElement !== range) {
         node.value = shown;
         range.value = shown;
@@ -2455,8 +2599,38 @@ input:focus-visible {
     });
   }
 
-  function v2Side(frame, along, sign, radius, far, half) {
-    return atFrame(frame, along, sign * tangentHalf(along, far, half, radius));
+  function v2CornerRadius(limb, index, p) {
+    if (v2CornerLink) return p.r3On ? Math.max(0, p.r3 || 0) : 0;
+    return Math.max(0, v2Corner[limb][index] || 0);
+  }
+
+  function v2Line(a, b) {
+    return { k: "L", a: { x: a.x, y: a.y }, b: { x: b.x, y: b.y }, start: { x: a.x, y: a.y }, end: { x: b.x, y: b.y } };
+  }
+
+  function v2Fillet(prev, next, radius) {
+    if (!(radius > 0.4)) return null;
+    var cut = cornerFillet(prev.a, prev.b, next.b, radius);
+    if (!cut) return null;
+    prev.b = { x: cut.t1.x, y: cut.t1.y };
+    prev.end = prev.b;
+    next.a = { x: cut.t2.x, y: cut.t2.y };
+    next.start = next.a;
+    return {
+      seg: { k: "A", c: cut.c, r: cut.r, a1: cut.a1, a2: cut.a2, ccw: cut.ccw, start: cut.t1, end: cut.t2 },
+      circle: { c: cut.c, r: cut.r }
+    };
+  }
+
+  function v2Meet(a, b) {
+    var rx = a.touch.x - a.outer.x;
+    var ry = a.touch.y - a.outer.y;
+    var sx = b.touch.x - b.outer.x;
+    var sy = b.touch.y - b.outer.y;
+    var den = rx * sy - ry * sx;
+    if (Math.abs(den) < 1e-6) return { x: a.touch.x, y: a.touch.y };
+    var t = ((b.outer.x - a.outer.x) * sy - (b.outer.y - a.outer.y) * sx) / den;
+    return { x: a.outer.x + rx * t, y: a.outer.y + ry * t };
   }
 
   function v2Geometry(p) {
@@ -2468,98 +2642,96 @@ input:focus-visible {
       S: frameOfDir({ x: 0, y: -1 })
     };
     var far = { L: p.length, R: p.length, S: p.stem };
-    var near = {
-      L: v2Station(v2In.arm, p.length, radius),
-      R: v2Station(v2In.arm, p.length, radius),
-      S: v2Station(v2In.stem, p.stem, radius)
+    var half = {
+      L: Math.max(v2Half.L, 4),
+      R: Math.max(v2Half.R, 4),
+      S: Math.max(v2Half.S, 4)
     };
-    var half = { L: Math.max(v2Half.arm, 4), R: Math.max(v2Half.arm, 4), S: Math.max(v2Half.stem, 4) };
-    function ySign(frame) {
-      var up = atFrame(frame, 100, 1);
-      var down = atFrame(frame, 100, -1);
-      return up.y >= down.y ? 1 : -1;
-    }
-    function xSign(frame) {
-      var right = atFrame(frame, 100, 1);
-      var left = atFrame(frame, 100, -1);
-      return right.x >= left.x ? 1 : -1;
-    }
-    function side(limb, along, sign) {
-      return v2Side(frames[limb], along, sign, radius, far[limb], half[limb]);
-    }
-    var topL = ySign(frames.L);
-    var topR = ySign(frames.R);
-    var rightS = xSign(frames.S);
-    var sketch = [
-      side("L", far.L, -topL),
-      side("L", far.L, topL),
-      side("L", near.L, topL),
-      side("R", near.R, topR),
-      side("R", far.R, topR),
-      side("R", far.R, -topR),
-      side("R", near.R, -topR),
-      side("S", near.S, rightS),
-      side("S", far.S, rightS),
-      side("S", far.S, -rightS),
-      side("S", near.S, -rightS),
-      side("L", near.L, -topL)
-    ];
-    var ids = sketch.map(function (_, i) { return "v" + i; });
-    var outerAt = { 0: 1, 1: 1, 4: 1, 5: 1, 8: 1, 9: 1 };
-    var innerAt = { 2: 1, 3: 1, 6: 1, 7: 1, 10: 1, 11: 1 };
-    var asks = ids.map(function (_, i) {
-      if (outerAt[i] && p.r3On && p.r3 > 0) return { r: p.r3, follow: false };
-      if (innerAt[i] && p.r2On && p.r2 > 0) return { r: p.r2, follow: false };
-      return { r: 0, follow: false };
+    var near = {
+      L: v2Station(v2In.L, far.L, radius, half.L),
+      R: v2Station(v2In.R, far.R, radius, half.R),
+      S: v2Station(v2In.S, far.S, radius, half.S)
+    };
+    var sides = {};
+    ["L", "R", "S"].forEach(function (limb) {
+      [-1, 1].forEach(function (sign) {
+        var hit = touchLocal(far[limb], half[limb], radius);
+        sides[limb + ":" + sign] = {
+          touch: atFrame(frames[limb], hit.along, sign * hit.across),
+          outer: atFrame(frames[limb], far[limb], sign * half[limb])
+        };
+      });
     });
-    var shaped = filletPolygon(sketch, asks, ids);
-    var grown = offsetOutline(shaped.segs, Math.max(0, p.offset || 0), shaped.samples, p.r3On ? p.r3 : 0);
-    var shapeCmds = grown ? grown.cmds : shaped.cmds;
-    var shapeSamples = grown ? grown.samples : shaped.samples;
-    var circles = shaped.circles.slice();
-    if (grown) circles = circles.concat(grown.marks || []);
+    // Each limb side is the tangent through its cap corner. Neighbouring
+    // tangents meet beside the circle; the stroke itself continues to the
+    // tangent point so it ends on the radius.
+    var walk = [
+      { limb: "S", entry: -1, exit: 1, prev: "L:1", next: "R:-1" },
+      { limb: "R", entry: -1, exit: 1, prev: "S:1", next: "L:-1" },
+      { limb: "L", entry: -1, exit: 1, prev: "R:1", next: "S:-1" }
+    ];
+    var segs = [];
+    var circles = [];
+    var rails = [];
     var anchors = [];
-    function pushPair(limb, role, along, sign) {
-      var a = side(limb, along, sign);
-      var b = side(limb, along, -sign);
-      anchors.push({ limb: limb, role: role, x: a.x, y: a.y });
-      anchors.push({ limb: limb, role: role, x: b.x, y: b.y });
-    }
-    pushPair("L", "out", far.L, topL);
-    pushPair("L", "in", near.L, topL);
-    pushPair("R", "out", far.R, topR);
-    pushPair("R", "in", near.R, topR);
-    pushPair("S", "out", far.S, rightS);
-    pushPair("S", "in", near.S, rightS);
+    var pairs = {};
+    walk.forEach(function (step) {
+      var entry = sides[step.limb + ":" + step.entry];
+      var exit = sides[step.limb + ":" + step.exit];
+      var jointIn = v2Meet(sides[step.prev], entry);
+      var jointOut = v2Meet(exit, sides[step.next]);
+      var sideIn = v2Line(jointIn, entry.outer);
+      var cap = v2Line(entry.outer, exit.outer);
+      var sideOut = v2Line(exit.outer, jointOut);
+      rails.push([entry.outer, entry.touch], [entry.outer, exit.outer], [exit.outer, exit.touch]);
+      var filletIn = v2Fillet(sideIn, cap, v2CornerRadius(step.limb, 0, p));
+      var filletOut = v2Fillet(cap, sideOut, v2CornerRadius(step.limb, 1, p));
+      segs.push(sideIn);
+      if (filletIn) { segs.push(filletIn.seg); circles.push(filletIn.circle); }
+      segs.push(cap);
+      if (filletOut) { segs.push(filletOut.seg); circles.push(filletOut.circle); }
+      segs.push(sideOut);
+      var across = tangentHalf(near[step.limb], far[step.limb], half[step.limb], radius);
+      var inn = [
+        atFrame(frames[step.limb], near[step.limb], across),
+        atFrame(frames[step.limb], near[step.limb], -across)
+      ];
+      pairs[step.limb] = inn;
+      anchors.push(
+        { limb: step.limb, role: "out", x: entry.outer.x, y: entry.outer.y },
+        { limb: step.limb, role: "out", x: exit.outer.x, y: exit.outer.y },
+        { limb: step.limb, role: "in", x: inn[0].x, y: inn[0].y },
+        { limb: step.limb, role: "in", x: inn[1].x, y: inn[1].y }
+      );
+    });
+    var drawn = segsToCmds(segs);
+    var grown = offsetOutline(segs, Math.max(0, p.offset || 0), drawn.samples, 0);
+    if (grown) circles = circles.concat(grown.marks || []);
     var limbs = {
       L: { dir: frames.L.dir, near: near.L, far: far.L },
       R: { dir: frames.R.dir, near: near.R, far: far.R },
       S: { dir: frames.S.dir, near: near.S, far: far.S }
     };
     return {
-      poly: sketch,
+      poly: drawn.samples,
       edges: [],
       cuts: [],
       circles: circles,
       offsetSegs: grown ? grown.segs : null,
-      cornerIds: ids,
+      cornerIds: [],
       arms: [],
       stemAxis: { near: { x: 0, y: 0 }, far: { x: 0, y: -p.stem } },
       crotch: { x: 0, y: 0 },
       jointR: radius,
-      shape: shapeCmds,
-      samples: shapeSamples,
+      shape: grown ? grown.cmds : drawn.cmds,
+      samples: grown ? grown.samples : drawn.samples,
       guidePts: [],
       length: p.length,
       stem: p.stem,
       anchors: anchors,
       limbs: limbs,
-      sketch: sketch,
-      pairs: {
-        L: [side("L", near.L, topL), side("L", near.L, -topL)],
-        R: [side("R", near.R, topR), side("R", near.R, -topR)],
-        S: [side("S", near.S, rightS), side("S", near.S, -rightS)]
-      }
+      rails: rails,
+      pairs: pairs
     };
   }
 
@@ -3469,11 +3641,20 @@ input:focus-visible {
         painter.circle(circle.c, circle.r, ARC, sw * 0.9, [sw * 0.7, sw * 1.15]);
       });
     }
-    if (layerOn("gd") && g.sketch && g.sketch.length) {
-      for (var i = 0; i < g.sketch.length; i++) {
-        var grown = extend(g.sketch[i], g.sketch[(i + 1) % g.sketch.length], 0.1);
-        painter.line(grown[0], grown[1], EDGE, sw, null);
-      }
+    if (layerOn("gd") && g.rails) {
+      g.rails.forEach(function (rail) {
+        var dx = rail[1].x - rail[0].x;
+        var dy = rail[1].y - rail[0].y;
+        var len = Math.hypot(dx, dy) || 1;
+        var extra = len * 0.08;
+        painter.line(
+          { x: rail[0].x - dx / len * extra, y: rail[0].y - dy / len * extra },
+          rail[1],
+          EDGE,
+          sw,
+          null
+        );
+      });
     }
     if (layerOn("gd") && g.offsetSegs) {
       g.offsetSegs.forEach(function (seg) {
