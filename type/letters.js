@@ -8,8 +8,9 @@
     return (mob || col.querySelector(".glyph")).textContent;
   }
   function diagramFor(col) {
-    var cut = col.dataset.cut;
     var letter = letterOf(col);
+    if (root.classList.contains("is-v2")) return letter === "Y" ? "v2" : "";
+    var cut = col.dataset.cut;
     if (letter === "Y" && (cut === "round" || cut === "edged")) return cut;
     if (letter === "Z" && cut === "sharp") return "sharp";
     return "";
@@ -50,6 +51,23 @@
     paintColumn(col);
   });
 
+  function axis(x, y, size) {
+    var mark = document.createElement("i");
+    mark.className = "axis";
+    mark.style.left = x + "px";
+    mark.style.top = y + "px";
+    mark.style.height = size + "px";
+    return mark;
+  }
+  function joint(x, y, size) {
+    var mark = document.createElement("i");
+    mark.className = "joint";
+    mark.style.left = x + "px";
+    mark.style.top = y + "px";
+    mark.style.width = size + "px";
+    mark.style.height = size + "px";
+    return mark;
+  }
   function line(className, x, y, size) {
     var mark = document.createElement("i");
     mark.className = className;
@@ -110,17 +128,22 @@
       [[6.94, 29.63, 172.78], [58.53, 29.63, 172.78], [83.77, 29.63, 172.78], [136.19, 29.63, 172.78]].forEach(function (v) { box.appendChild(line("v", v[0], v[1], v[2])); });
       [[-21, 35.52, 184.43], [-21, 194.71, 184.43]].forEach(function (v) { box.appendChild(line("h", v[0], v[1], v[2])); });
       [[4, 45.13, 12.73, 29.6], [138.67, 45.13, 129.94, 29.6], [39.91, 41.04, 24.74, 31.57], [102.09, 41.04, 117.26, 31.57], [66.34, 199.16, 53.9, 186.4], [76.23, 199.07, 88.83, 186.48]].forEach(function (v) { box.appendChild(diag(v[0], v[1], v[2], v[3])); });
+    },
+    v2: function (box) {
+      box.appendChild(axis(71.31, 17.9, 176.87));
+      box.appendChild(joint(53.2, 89.02, 36));
     }
   };
   root.querySelectorAll(".lcol").forEach(paintColumn);
 
   root.querySelectorAll(".modes button").forEach(function (button) {
     button.addEventListener("click", function () {
-      var build = button.dataset.mode === "construction";
-      root.classList.toggle("is-build", build);
+      root.classList.toggle("is-build", button.dataset.mode === "construction");
+      root.classList.toggle("is-v2", button.dataset.mode === "v2");
       root.querySelectorAll(".modes button").forEach(function (item) {
         item.classList.toggle("is-on", item === button);
       });
+      root.querySelectorAll(".lcol").forEach(paintColumn);
     });
   });
 })();
