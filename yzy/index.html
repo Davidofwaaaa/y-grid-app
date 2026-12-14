@@ -1104,23 +1104,14 @@ input:focus-visible {
               </span>
             </div>
           </div>
-          <div class="param v2-only" data-param="pair-gap" hidden>
+          <div class="param v2-only" data-param="end-angle" hidden>
             <div class="field-row">
-              <label for="pair-gap">PAIR GAP</label>
+              <label for="end-angle">END ANGLE</label>
               <span class="row-end">
-                <input id="pair-gap" type="number" min="12" max="1200" step="1" value="172" autocomplete="off">
+                <input id="end-angle" type="number" min="40" max="140" step="0.1" value="90" autocomplete="off">
               </span>
             </div>
-            <input id="pair-gap-range" type="range" min="12" max="800" step="1" value="172" aria-label="Length between pairs">
-          </div>
-          <div class="param v2-only" data-param="stem-angle" hidden>
-            <div class="field-row">
-              <label for="stem-angle">STEM ANGLE</label>
-              <span class="row-end">
-                <input id="stem-angle" type="number" min="20" max="160" step="0.1" value="90" autocomplete="off">
-              </span>
-            </div>
-            <input id="stem-angle-range" type="range" min="20" max="160" step="0.1" value="90" aria-label="Stem angle in degrees">
+            <input id="end-angle-range" type="range" min="40" max="140" step="0.1" value="90" aria-label="Angle of the end stroke">
           </div>
           <div class="param v2-only" data-param="arm-in" hidden>
             <div class="field-row">
@@ -1605,7 +1596,7 @@ input:focus-visible {
   var taper = { L: null, R: null, S: null };
   var v2In = { L: 0.61, R: 0.61, S: 0.61 };
   var v2Span = { L: 172, R: 172, S: 172 };
-  var v2StemAngle = 90;
+  var v2EndAngle = 90;
   var v2Half = { L: 80, R: 80, S: 80 };
   var v2Corner = { L: [0, 0], R: [0, 0], S: [0, 0] };
   var v2Link = true;
@@ -1757,26 +1748,9 @@ input:focus-visible {
     });
   });
 
-  [["pair-gap", "L"]].forEach(function (spec) {
+  [["end-angle"]].forEach(function (spec) {
     function apply(value) {
-      setV2Span(spec[1], value);
-      draw();
-    }
-    var node = document.getElementById(spec[0]);
-    var range = document.getElementById(spec[0] + "-range");
-    node.addEventListener("input", function () {
-      range.value = node.value;
-      apply(parseFloat(node.value));
-    });
-    range.addEventListener("input", function () {
-      node.value = range.value;
-      apply(parseFloat(range.value));
-    });
-  });
-
-  [["stem-angle"]].forEach(function (spec) {
-    function apply(value) {
-      v2StemAngle = clamp(value, 20, 160);
+      v2EndAngle = clamp(value, 40, 140);
       draw();
     }
     var node = document.getElementById(spec[0]);
@@ -2626,6 +2600,21 @@ input:focus-visible {
     return { along: a * L - b * w, across: a * w + b * L };
   }
 
+  function v2EndPoint(far, half, sign, angleDeg, radius) {
+    var square = { along: far, across: sign * half };
+    var alpha = clamp(angleDeg, 40, 140) * Math.PI / 180;
+    var hit = touchLocal(far, half, radius);
+    var ax = hit.along - far;
+    var ay = sign * (hit.across - half);
+    if (Math.abs(ax) < 1e-3) return square;
+    var denom = Math.sin(alpha) - Math.cos(alpha) * ay / ax;
+    if (Math.abs(denom) < 1e-4) return square;
+    var t = (sign * half) / denom;
+    var along = far + t * Math.cos(alpha);
+    if (!(along > 8 && along < far + Math.abs(half) * 4)) return square;
+    return { along: along, across: t * Math.sin(alpha) };
+  }
+
   function v2Place(span, far, radius, half) {
     var touch = touchLocal(far, Math.max(half || radius, 4), radius).along;
     var lo = Math.max(touch + 8, 16);
@@ -2654,8 +2643,7 @@ input:focus-visible {
     var armPlace = v2Place(v2Span.L, p.length, radius, v2Half.L);
     var stemPlace = v2Place(v2Span.S, p.stem, radius, v2Half.S);
     var rows = [
-      ["pair-gap", armPlace.span, Math.max(p.length - 24, 40)],
-      ["stem-angle", v2StemAngle, 160],
+      ["end-angle", v2EndAngle, 140],
       ["arm-in", armPlace.station, p.length],
       ["stem-in", stemPlace.station, p.stem],
       ["arm-w", v2Half.L * 2, 900],
@@ -2674,8 +2662,8 @@ input:focus-visible {
       var node = document.getElementById(item[0]);
       var range = document.getElementById(item[0] + "-range");
       if (!node || !range) return;
-      var shown = format(item[1], item[0] === "stem-angle" || item[0].indexOf("c-") === 0 ? 1 : 0);
-      var fixedMax = item[0] === "stem-angle" || item[0] === "pair-gap" || item[0].indexOf("-w") !== -1 || item[0].indexOf("c-") === 0;
+      var shown = format(item[1], item[0] === "end-angle" || item[0].indexOf("c-") === 0 ? 1 : 0);
+      var fixedMax = item[0] === "end-angle" || item[0].indexOf("-w") !== -1 || item[0].indexOf("c-") === 0;
       var hi = fixedMax ? item[2] : Math.max(item[2] - 8, 24);
       node.max = String(hi);
       range.max = String(Math.min(hi, item[0].indexOf("c-") === 0 ? 200 : hi));
@@ -2723,11 +2711,10 @@ input:focus-visible {
   function v2Geometry(p) {
     var radius = Math.max(p.r1, 1);
     var arm = clamp(p.arm, 8, 80) * Math.PI / 180;
-    var stemTurn = clamp(v2StemAngle, 20, 160) * Math.PI / 180;
     var frames = {
       L: frameOfDir({ x: Math.cos(Math.PI - arm), y: Math.sin(Math.PI - arm) }),
       R: frameOfDir({ x: Math.cos(arm), y: Math.sin(arm) }),
-      S: frameOfDir({ x: Math.cos(-stemTurn), y: Math.sin(-stemTurn) })
+      S: frameOfDir({ x: 0, y: -1 })
     };
     var far = { L: p.length, R: p.length, S: p.stem };
     var half = {
@@ -2744,9 +2731,10 @@ input:focus-visible {
     ["L", "R", "S"].forEach(function (limb) {
       [-1, 1].forEach(function (sign) {
         var hit = touchLocal(far[limb], half[limb], radius);
+        var tip = v2EndPoint(far[limb], half[limb], sign, v2EndAngle, radius);
         sides[limb + ":" + sign] = {
           touch: atFrame(frames[limb], hit.along, sign * hit.across),
-          outer: atFrame(frames[limb], far[limb], sign * half[limb])
+          outer: atFrame(frames[limb], tip.along, tip.across)
         };
       });
     });
