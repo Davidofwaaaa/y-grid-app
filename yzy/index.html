@@ -1020,6 +1020,10 @@ input:focus-visible {
           <button type="button" id="view-grid" aria-pressed="true">GRID</button>
           <button type="button" id="view-sheet" aria-pressed="false">SHEET</button>
         </div>
+        <div class="modes" role="group" aria-label="Construction version">
+          <button type="button" id="build-1" aria-pressed="true">1.0</button>
+          <button type="button" id="build-2" aria-pressed="false">2.0</button>
+        </div>
 
         <h2>PARAMETERS</h2>
         <div class="fields param-group">
@@ -1484,6 +1488,7 @@ input:focus-visible {
   var stage = document.getElementById("stage");
   var field = document.getElementById("field");
   var mode = "grid";
+  var build = "1";
   var shapeOnly = false;
   var presetHold = null;
   var traceOutline = null;
@@ -1667,6 +1672,8 @@ input:focus-visible {
   document.getElementById("export-poster-svg").addEventListener("click", exportPosterSvg);
   document.getElementById("export-poster-eps").addEventListener("click", exportPosterEps);
   document.getElementById("view-grid").addEventListener("click", function () { setMode("grid"); });
+  document.getElementById("build-1").addEventListener("click", function () { setBuild("1"); });
+  document.getElementById("build-2").addEventListener("click", function () { setBuild("2"); });
   document.getElementById("view-sheet").addEventListener("click", function () { setMode("sheet"); });
   document.getElementById("view-interpolate").addEventListener("click", function () {
     interpolateOn = !interpolateOn;
@@ -1971,6 +1978,13 @@ input:focus-visible {
     });
   }
 
+  function setBuild(next) {
+    build = next === "2" ? "2" : "1";
+    document.getElementById("build-1").setAttribute("aria-pressed", build === "1" ? "true" : "false");
+    document.getElementById("build-2").setAttribute("aria-pressed", build === "2" ? "true" : "false");
+    draw();
+  }
+
   function setMode(next) {
     mode = next === "sheet" ? "sheet" : "grid";
     applyChrome();
@@ -2054,6 +2068,12 @@ input:focus-visible {
     p.spread = spreadDeg(p.length, p.r1, p.arm);
     last.spread = p.spread;
     return p;
+  }
+
+  function glyphFit(g) {
+    var pts = (g.samples || g.poly).slice();
+    if (!shapeOnly) pts = pts.concat(g.guidePts || []);
+    return bounds(pts);
   }
 
   function layerOn(name) {
@@ -2241,6 +2261,10 @@ input:focus-visible {
     var stemAxis = axis(-Math.PI / 2, stem, jointR * 0.8, 1.03);
     arms.forEach(function (item) { guidePts.push(item.near, item.far); });
     guidePts.push(stemAxis.near, stemAxis.far);
+    var capY = Math.max(leftTip.y, rightTip.y);
+    var v2Top = { x: 0, y: capY + length * 0.12 };
+    var v2Bot = { x: 0, y: bottomTip.y - stem * 0.06 };
+    guidePts.push(v2Top, v2Bot);
     return {
       poly: poly,
       edges: edges,
@@ -2250,6 +2274,9 @@ input:focus-visible {
       cornerIds: built.ids,
       arms: arms,
       stemAxis: stemAxis,
+      crotch: crotch,
+      v2Top: v2Top,
+      v2Bot: v2Bot,
       leftTip: leftTip,
       rightTip: rightTip,
       bottomTip: bottomTip,
@@ -2836,6 +2863,10 @@ input:focus-visible {
       shapeNode.setAttribute("opacity", String(opt.shapeOpacity));
     }
     if (opt.shapeBlack) return;
+    if (build === "2") {
+      paintV2(painter, g, sw);
+      return;
+    }
     if (layerOn("rd")) {
       (g.circles || []).forEach(function (circle) {
         painter.circle(circle.c, circle.r, ARC, sw * 0.9, [sw * 0.7, sw * 1.15]);
@@ -2885,6 +2916,16 @@ input:focus-visible {
           painter.stroke(arcCmds(seg), INK, sw);
         }
       });
+    }
+  }
+
+  function paintV2(painter, g, sw) {
+    if (layerOn("jn") && g.crotch) {
+      var side = Math.max(g.jointR * 1.15, Math.max(g.length, g.stem) * 0.045);
+      painter.rect(g.crotch.x - side / 2, g.crotch.y - side / 2, side, side, RED);
+    }
+    if (layerOn("axstem") && g.v2Top && g.v2Bot) {
+      painter.line(g.v2Top, g.v2Bot, INK, Math.max(sw * 1.8, 0.8), null);
     }
   }
 
@@ -3402,7 +3443,7 @@ input:focus-visible {
       var box = bounds(item.g.samples || item.g.poly);
       var fit = Math.min((w * 0.74) / maxDim, (h * 0.62) / maxDim);
       painter.glyph(
-        item.g.shape || item.g.poly,
+        shapeOnly ? (item.g.shape || item.g.poly) : item.g,
         x + w / 2,
         y + h / 2,
         fit * (item.pct / maxPct),
@@ -3796,12 +3837,12 @@ input:focus-visible {
       var spec = instanceParams(metrics.base, cell.colT, cell.rowT, cell.blockT);
       var g = geometry(spec);
       if (g) {
-        var box = bounds(g.samples || g.poly);
+        var box = glyphFit(g);
         var gw = Math.max(box.maxX - box.minX, 1);
         var gh = Math.max(box.maxY - box.minY, 1);
         var scale = Math.min((cell.w * 0.74) / gw, (cell.h * 0.62) / gh);
         painter.glyph(
-          g.shape || g.poly,
+          shapeOnly ? (g.shape || g.poly) : g,
           cell.x + cell.w / 2,
           cell.y + cell.h / 2,
           scale,
@@ -3876,12 +3917,12 @@ input:focus-visible {
           var spec = instanceParams(metrics.base, colT, rowT, blockT);
           var g = geometry(spec);
           if (g) {
-            var box = bounds(g.samples || g.poly);
+            var box = glyphFit(g);
             var gw = Math.max(box.maxX - box.minX, 1);
             var gh = Math.max(box.maxY - box.minY, 1);
             var scale = Math.min((page.cellW * 0.74) / gw, (page.cellH * 0.62) / gh);
             painter.glyph(
-              g.shape || g.poly,
+              shapeOnly ? (g.shape || g.poly) : g,
               cellLeft + page.cellW / 2,
               cellTop + page.cellH / 2,
               scale,
@@ -3914,12 +3955,12 @@ input:focus-visible {
       var spec = instanceParams(metrics.base, metrics.cols[at], null, null);
       var g = geometry(spec);
       if (g) {
-        var box = bounds(g.samples || g.poly);
+        var box = glyphFit(g);
         var gw = Math.max(box.maxX - box.minX, 1);
         var gh = Math.max(box.maxY - box.minY, 1);
         var scale = Math.min((page.cellW * 0.74) / gw, (page.cellH * 0.62) / gh);
         painter.glyph(
-          g.shape || g.poly,
+          shapeOnly ? (g.shape || g.poly) : g,
           cellLeft + page.cellW / 2,
           cellTop + page.cellH / 2,
           scale,
@@ -4381,12 +4422,12 @@ input:focus-visible {
   function paintInterpCell(painter, spec, x, y, w, h, number, center) {
     var g = geometry(spec);
     if (g) {
-      var box = bounds(g.samples || g.poly);
+      var box = glyphFit(g);
       var gw = Math.max(box.maxX - box.minX, 1);
       var gh = Math.max(box.maxY - box.minY, 1);
       var scale = Math.min((w * 0.74) / gw, (h * 0.62) / gh);
       painter.glyph(
-        g.shape || g.poly,
+        shapeOnly ? (g.shape || g.poly) : g,
         x + w / 2,
         y + h / 2,
         scale,
@@ -6277,9 +6318,9 @@ input:focus-visible {
       var row = Math.floor(i / cols);
       var x = gap + col * (cell + gap);
       var y = gap + row * (cell + gap);
-      var b = bounds(record.g.samples || record.g.poly);
+      var b = glyphFit(record.g);
       var scale = Math.min((cell * 0.78) / (b.maxX - b.minX), (cell * 0.7) / (b.maxY - b.minY));
-      painter.glyph(record.g.shape || record.g.poly, x + cell / 2, y + cell / 2 + 8, scale, (b.minX + b.maxX) / 2, (b.minY + b.maxY) / 2);
+      painter.glyph(shapeOnly ? (record.g.shape || record.g.poly) : record.g, x + cell / 2, y + cell / 2 + 8, scale, (b.minX + b.maxX) / 2, (b.minY + b.maxY) / 2);
       painter.text(pad(record.n), x, y + 14, 12);
     });
     return serialize(doc);
@@ -6442,7 +6483,8 @@ input:focus-visible {
       glyph: function (pts, cx, cy, scale, ox, oy) {
         var g = svgEl("g");
         g.setAttribute("transform", "translate(" + cx + " " + cy + ") scale(" + scale + " -" + scale + ") translate(" + (-ox) + " " + (-oy) + ")");
-        g.appendChild(polyEl(pts, INK, null, 0, null));
+        if (pts && pts.stemAxis) paintConstruction(svgPainter(g, false), pts, { hair: false, shapeBlack: false, shapeOpacity: 1 });
+        else g.appendChild(polyEl(pts, INK, null, 0, null));
         parent.appendChild(g);
       }
     };
@@ -6503,8 +6545,11 @@ input:focus-visible {
         this.ops.push("1 0 0 1 " + fmt(cx) + " " + fmt(cy) + " cm");
         this.ops.push(fmt(scale) + " 0 0 " + fmt(-scale) + " 0 0 cm");
         this.ops.push("1 0 0 1 " + fmt(-ox) + " " + fmt(-oy) + " cm");
-        this.ops.push(pdfColor(INK) + " rg");
-        this.ops.push(pdfPath(pts) + " f");
+        if (pts && pts.stemAxis) paintConstruction(this, pts, { hair: false, shapeBlack: false, shapeOpacity: 1 });
+        else {
+          this.ops.push(pdfColor(INK) + " rg");
+          this.ops.push(pdfPath(pts) + " f");
+        }
         this.ops.push("Q");
       }
     };
