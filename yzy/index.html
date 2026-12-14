@@ -1104,6 +1104,24 @@ input:focus-visible {
               </span>
             </div>
           </div>
+          <div class="param v2-only" data-param="pair-gap" hidden>
+            <div class="field-row">
+              <label for="pair-gap">PAIR GAP</label>
+              <span class="row-end">
+                <input id="pair-gap" type="number" min="12" max="1200" step="1" value="172" autocomplete="off">
+              </span>
+            </div>
+            <input id="pair-gap-range" type="range" min="12" max="800" step="1" value="172" aria-label="Length between pairs">
+          </div>
+          <div class="param v2-only" data-param="stem-angle" hidden>
+            <div class="field-row">
+              <label for="stem-angle">STEM ANGLE</label>
+              <span class="row-end">
+                <input id="stem-angle" type="number" min="20" max="160" step="0.1" value="90" autocomplete="off">
+              </span>
+            </div>
+            <input id="stem-angle-range" type="range" min="20" max="160" step="0.1" value="90" aria-label="Stem angle in degrees">
+          </div>
           <div class="param v2-only" data-param="arm-in" hidden>
             <div class="field-row">
               <label for="arm-in">ARM PAIR</label>
@@ -1586,6 +1604,8 @@ input:focus-visible {
   var build = "1";
   var taper = { L: null, R: null, S: null };
   var v2In = { L: 0.61, R: 0.61, S: 0.61 };
+  var v2Span = { L: 172, R: 172, S: 172 };
+  var v2StemAngle = 90;
   var v2Half = { L: 80, R: 80, S: 80 };
   var v2Corner = { L: [0, 0], R: [0, 0], S: [0, 0] };
   var v2Link = true;
@@ -1737,6 +1757,40 @@ input:focus-visible {
     });
   });
 
+  [["pair-gap", "L"]].forEach(function (spec) {
+    function apply(value) {
+      setV2Span(spec[1], value);
+      draw();
+    }
+    var node = document.getElementById(spec[0]);
+    var range = document.getElementById(spec[0] + "-range");
+    node.addEventListener("input", function () {
+      range.value = node.value;
+      apply(parseFloat(node.value));
+    });
+    range.addEventListener("input", function () {
+      node.value = range.value;
+      apply(parseFloat(range.value));
+    });
+  });
+
+  [["stem-angle"]].forEach(function (spec) {
+    function apply(value) {
+      v2StemAngle = clamp(value, 20, 160);
+      draw();
+    }
+    var node = document.getElementById(spec[0]);
+    var range = document.getElementById(spec[0] + "-range");
+    node.addEventListener("input", function () {
+      range.value = node.value;
+      apply(parseFloat(node.value));
+    });
+    range.addEventListener("input", function () {
+      node.value = range.value;
+      apply(parseFloat(range.value));
+    });
+  });
+
   [["arm-in", "L", "length"], ["right-in", "R", "length"], ["stem-in", "S", "stem"]].forEach(function (spec) {
     function apply(value) {
       setV2Frac(spec[1], value / Math.max(readNum(spec[2]), 1));
@@ -1799,8 +1853,9 @@ input:focus-visible {
   document.getElementById("v2-link").addEventListener("click", function () {
     v2Link = !v2Link;
     if (v2Link) {
-      v2In.R = v2In.S = v2In.L;
+      v2Span.R = v2Span.S = v2Span.L;
       v2Half.R = v2Half.S = v2Half.L;
+      setV2Span("L", v2Span.L);
     }
     applyV2Chrome();
     draw();
@@ -2129,7 +2184,7 @@ input:focus-visible {
     }
     var touchAt = touchLocal(far, Math.max(v2Half[limbKey], 4), radius).along;
     along = clamp(along, Math.max(touchAt + 8, 16), far - 12);
-    setV2Frac(limbKey, along / Math.max(far, 1));
+    setV2Span(limbKey, far - along);
   }
 
   stage.addEventListener("pointerdown", function (event) {
@@ -2318,8 +2373,27 @@ input:focus-visible {
 
   function setV2Frac(key, frac) {
     frac = clamp(frac, 0.05, 0.98);
-    if (v2Link) v2In.L = v2In.R = v2In.S = frac;
-    else v2In[key] = frac;
+    var length = Math.max(readNum("length"), 1);
+    var stem = Math.max(readNum("stem"), 1);
+    var limbs = v2Link ? ["L", "R", "S"] : [key];
+    limbs.forEach(function (limb) {
+      var far = limb === "S" ? stem : length;
+      v2In[limb] = frac;
+      v2Span[limb] = far * (1 - frac);
+    });
+  }
+
+  function setV2Span(key, span) {
+    span = clamp(span, 12, 1200);
+    var length = Math.max(readNum("length"), 1);
+    var stem = Math.max(readNum("stem"), 1);
+    var limbs = v2Link ? ["L", "R", "S"] : [key];
+    limbs.forEach(function (limb) {
+      var far = limb === "S" ? stem : length;
+      var station = clamp(far - span, 16, Math.max(far - 12, 17));
+      v2Span[limb] = far - station;
+      v2In[limb] = station / far;
+    });
   }
 
   function setV2Half(key, half) {
@@ -2552,6 +2626,14 @@ input:focus-visible {
     return { along: a * L - b * w, across: a * w + b * L };
   }
 
+  function v2Place(span, far, radius, half) {
+    var touch = touchLocal(far, Math.max(half || radius, 4), radius).along;
+    var lo = Math.max(touch + 8, 16);
+    var hi = Math.max(lo + 8, far - 10);
+    var station = clamp(far - span, lo, hi);
+    return { station: station, span: far - station };
+  }
+
   function v2Station(frac, far, radius, half) {
     var touch = touchLocal(far, Math.max(half || radius, 4), radius).along;
     var lo = Math.max(touch + 8, 16);
@@ -2569,14 +2651,18 @@ input:focus-visible {
 
   function syncV2Fields(p) {
     var radius = Math.max(p.r1, 1);
+    var armPlace = v2Place(v2Span.L, p.length, radius, v2Half.L);
+    var stemPlace = v2Place(v2Span.S, p.stem, radius, v2Half.S);
     var rows = [
-      ["arm-in", v2Station(v2In.L, p.length, radius, v2Half.L), p.length],
-      ["stem-in", v2Station(v2In.S, p.stem, radius, v2Half.S), p.stem],
+      ["pair-gap", armPlace.span, Math.max(p.length - 24, 40)],
+      ["stem-angle", v2StemAngle, 160],
+      ["arm-in", armPlace.station, p.length],
+      ["stem-in", stemPlace.station, p.stem],
       ["arm-w", v2Half.L * 2, 900],
       ["stem-w", v2Half.S * 2, 900]
     ];
     if (!v2Link) {
-      rows.push(["right-in", v2Station(v2In.R, p.length, radius, v2Half.R), p.length]);
+      rows.push(["right-in", v2Place(v2Span.R, p.length, radius, v2Half.R).station, p.length]);
       rows.push(["right-w", v2Half.R * 2, 900]);
     }
     ["L", "R", "S"].forEach(function (limb) {
@@ -2588,8 +2674,9 @@ input:focus-visible {
       var node = document.getElementById(item[0]);
       var range = document.getElementById(item[0] + "-range");
       if (!node || !range) return;
-      var shown = format(item[1], item[0].indexOf("c-") === 0 ? 1 : 0);
-      var hi = item[0].indexOf("-w") === -1 && item[0].indexOf("c-") !== 0 ? Math.max(item[2] - 8, 24) : item[2];
+      var shown = format(item[1], item[0] === "stem-angle" || item[0].indexOf("c-") === 0 ? 1 : 0);
+      var fixedMax = item[0] === "stem-angle" || item[0] === "pair-gap" || item[0].indexOf("-w") !== -1 || item[0].indexOf("c-") === 0;
+      var hi = fixedMax ? item[2] : Math.max(item[2] - 8, 24);
       node.max = String(hi);
       range.max = String(Math.min(hi, item[0].indexOf("c-") === 0 ? 200 : hi));
       if (document.activeElement !== node && document.activeElement !== range) {
@@ -2636,10 +2723,11 @@ input:focus-visible {
   function v2Geometry(p) {
     var radius = Math.max(p.r1, 1);
     var arm = clamp(p.arm, 8, 80) * Math.PI / 180;
+    var stemTurn = clamp(v2StemAngle, 20, 160) * Math.PI / 180;
     var frames = {
       L: frameOfDir({ x: Math.cos(Math.PI - arm), y: Math.sin(Math.PI - arm) }),
       R: frameOfDir({ x: Math.cos(arm), y: Math.sin(arm) }),
-      S: frameOfDir({ x: 0, y: -1 })
+      S: frameOfDir({ x: Math.cos(-stemTurn), y: Math.sin(-stemTurn) })
     };
     var far = { L: p.length, R: p.length, S: p.stem };
     var half = {
@@ -2648,9 +2736,9 @@ input:focus-visible {
       S: Math.max(v2Half.S, 4)
     };
     var near = {
-      L: v2Station(v2In.L, far.L, radius, half.L),
-      R: v2Station(v2In.R, far.R, radius, half.R),
-      S: v2Station(v2In.S, far.S, radius, half.S)
+      L: v2Place(v2Span.L, far.L, radius, half.L).station,
+      R: v2Place(v2Span.R, far.R, radius, half.R).station,
+      S: v2Place(v2Span.S, far.S, radius, half.S).station
     };
     var sides = {};
     ["L", "R", "S"].forEach(function (limb) {
