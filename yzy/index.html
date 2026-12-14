@@ -1114,6 +1114,24 @@ input:focus-visible {
             </div>
             <input id="stem-in-range" type="range" min="20" max="900" step="1" value="273" aria-label="Stem anchor pair">
           </div>
+          <div class="param v2-only" data-param="arm-w" hidden>
+            <div class="field-row">
+              <label for="arm-w">ARM WIDTH</label>
+              <span class="row-end">
+                <input id="arm-w" type="number" min="16" max="900" step="1" value="160" autocomplete="off">
+              </span>
+            </div>
+            <input id="arm-w-range" type="range" min="16" max="900" step="1" value="160" aria-label="Arm pair width">
+          </div>
+          <div class="param v2-only" data-param="stem-w" hidden>
+            <div class="field-row">
+              <label for="stem-w">STEM WIDTH</label>
+              <span class="row-end">
+                <input id="stem-w" type="number" min="16" max="900" step="1" value="160" autocomplete="off">
+              </span>
+            </div>
+            <input id="stem-w-range" type="range" min="16" max="900" step="1" value="160" aria-label="Stem pair width">
+          </div>
         </div>
         <details class="param-fold">
           <summary>INDIVIDUAL PARAMETERS</summary>
@@ -1510,6 +1528,7 @@ input:focus-visible {
   var build = "1";
   var taper = { L: null, R: null, S: null };
   var v2In = { arm: 0.61, stem: 0.61 };
+  var v2Half = { arm: 80, stem: 80 };
   var v2Base = null;
   var v2Live = null;
   var V2_PRESET = { arm: 45, length: 440, stem: 440, r1: 80 };
@@ -1661,6 +1680,21 @@ input:focus-visible {
     function apply(value) {
       var far = id === "arm-in" ? readNum("length") : readNum("stem");
       v2In[id === "arm-in" ? "arm" : "stem"] = clamp(value / Math.max(far, 1), 0.05, 0.98);
+      draw();
+    }
+    document.getElementById(id).addEventListener("input", function () {
+      document.getElementById(id + "-range").value = document.getElementById(id).value;
+      apply(parseFloat(document.getElementById(id).value));
+    });
+    document.getElementById(id + "-range").addEventListener("input", function (event) {
+      document.getElementById(id).value = event.target.value;
+      apply(parseFloat(event.target.value));
+    });
+  });
+
+  ["arm-w", "stem-w"].forEach(function (id) {
+    function apply(value) {
+      v2Half[id === "arm-w" ? "arm" : "stem"] = clamp(value / 2, 4, 800);
       draw();
     }
     document.getElementById(id).addEventListener("input", function () {
@@ -1959,10 +1993,24 @@ input:focus-visible {
     var limb = lastGood && lastGood.limbs && lastGood.limbs[limbKey];
     if (!limb) return;
     var frame = frameOfDir(limb.dir);
-    var along = projFrame(frame, point).along;
+    var proj = projFrame(frame, point);
+    var along = proj.along;
+    var across = Math.abs(proj.across);
     var radius = Math.max(readNum("r1"), 1);
     var far = limb.far;
     var near = limb.near;
+    var key = limbKey === "S" ? "stem" : "arm";
+    if (!anchorDrag.mode) {
+      var slide = Math.abs(along - anchorDrag.along0);
+      var gap = Math.abs(across - anchorDrag.across0);
+      if (Math.max(slide, gap) < 6) return;
+      anchorDrag.mode = gap > slide ? "width" : "slide";
+    }
+    if (anchorDrag.mode === "width") {
+      if (role === "out") v2Half[key] = clamp(across, 4, 800);
+      else v2Half[key] = clamp(tangentHalf(far, near, across, radius), 4, 800);
+      return;
+    }
     if (role === "out") {
       along = clamp(along, near + 12, 1600);
       if (limbKey === "S" && !locks.stem) setField("stem", along);
@@ -1972,7 +2020,7 @@ input:focus-visible {
       }
       return;
     }
-    along = clamp(along, Math.max(radius * 1.8, 16), far - 12);
+    along = clamp(along, Math.max(radius + 12, 16), far - 12);
     if (limbKey === "S") v2In.stem = along / Math.max(far, 1);
     else v2In.arm = along / Math.max(readNum("length"), 1);
   }
@@ -1981,7 +2029,9 @@ input:focus-visible {
     if (event.button != null && event.button !== 0) return;
     var hit = hitAnchor(event);
     if (!hit || !lastGood.limbs || !lastGood.limbs[hit.limb]) return;
-    anchorDrag = { limb: hit.limb, role: hit.role };
+    var frame = frameOfDir(lastGood.limbs[hit.limb].dir);
+    var proj = projFrame(frame, hit);
+    anchorDrag = { limb: hit.limb, role: hit.role, along0: proj.along, across0: Math.abs(proj.across), mode: null };
     dragMoved = false;
     event.preventDefault();
     event.stopPropagation();
@@ -2359,22 +2409,43 @@ input:focus-visible {
     return { view: round(x) + " " + round(y) + " " + round(w) + " " + round(h), w: w, h: h, x: x, yTop: b.maxY + pad, minX: b.minX, minY: b.minY, maxX: b.maxX, maxY: b.maxY };
   }
 
-  // 2.0 is a constant-thickness Y. The center radius is the half-width of
-  // every limb. Each limb has two parallel anchor pairs: an inner pair
-  // and the end pair. A pair slides along its axis as one unit.
+  // 2.0 keeps a flat end on each limb. The distance between a pair is the
+  // end width. Each side is the tangent from that end to the joint circle,
+  // so a wider or narrower pair slants the limb toward the radius.
   function v2Station(frac, far, radius) {
-    var lo = Math.max(radius * 1.8, 16);
-    var hi = Math.max(lo + 8, far - Math.max(radius, 10));
+    var lo = Math.max(radius + 12, 16);
+    var hi = Math.max(lo + 8, far - Math.max(radius * 0.5, 10));
     return clamp(frac * far, lo, hi);
   }
 
+  function tangentHalf(at, throughAlong, throughHalf, radius) {
+    var L = throughAlong;
+    var w = throughHalf;
+    var d2 = L * L + w * w;
+    if (d2 <= radius * radius + 1e-4) return w;
+    var a = (radius * radius) / d2;
+    var b = (radius * Math.sqrt(d2 - radius * radius)) / d2;
+    var tx = a * L - b * w;
+    var ty = a * w + b * L;
+    var dAlong = tx - L;
+    if (Math.abs(dAlong) < 1e-6) return w;
+    var t = (at - L) / dAlong;
+    return w + t * (ty - w);
+  }
+
   function syncV2Fields(p) {
-    [["arm-in", v2Station(v2In.arm, p.length, Math.max(p.r1, 1)), p.length], ["stem-in", v2Station(v2In.stem, p.stem, Math.max(p.r1, 1)), p.stem]].forEach(function (item) {
+    var radius = Math.max(p.r1, 1);
+    [
+      ["arm-in", v2Station(v2In.arm, p.length, radius), p.length],
+      ["stem-in", v2Station(v2In.stem, p.stem, radius), p.stem],
+      ["arm-w", v2Half.arm * 2, 900],
+      ["stem-w", v2Half.stem * 2, 900]
+    ].forEach(function (item) {
       var node = document.getElementById(item[0]);
       var range = document.getElementById(item[0] + "-range");
       if (!node || !range) return;
       var shown = format(item[1], 0);
-      var hi = Math.max(item[2] - 8, 24);
+      var hi = Math.max(item[2] - (item[0].indexOf("-w") === -1 ? 8 : 0), 24);
       node.max = String(hi);
       range.max = String(hi);
       if (document.activeElement !== node && document.activeElement !== range) {
@@ -2384,8 +2455,8 @@ input:focus-visible {
     });
   }
 
-  function v2Side(frame, along, sign, radius) {
-    return atFrame(frame, along, sign * radius);
+  function v2Side(frame, along, sign, radius, far, half) {
+    return atFrame(frame, along, sign * tangentHalf(along, far, half, radius));
   }
 
   function v2Geometry(p) {
@@ -2402,32 +2473,36 @@ input:focus-visible {
       R: v2Station(v2In.arm, p.length, radius),
       S: v2Station(v2In.stem, p.stem, radius)
     };
+    var half = { L: Math.max(v2Half.arm, 4), R: Math.max(v2Half.arm, 4), S: Math.max(v2Half.stem, 4) };
     function ySign(frame) {
-      var up = v2Side(frame, 100, 1, radius);
-      var down = v2Side(frame, 100, -1, radius);
+      var up = atFrame(frame, 100, 1);
+      var down = atFrame(frame, 100, -1);
       return up.y >= down.y ? 1 : -1;
     }
     function xSign(frame) {
-      var right = v2Side(frame, 100, 1, radius);
-      var left = v2Side(frame, 100, -1, radius);
+      var right = atFrame(frame, 100, 1);
+      var left = atFrame(frame, 100, -1);
       return right.x >= left.x ? 1 : -1;
+    }
+    function side(limb, along, sign) {
+      return v2Side(frames[limb], along, sign, radius, far[limb], half[limb]);
     }
     var topL = ySign(frames.L);
     var topR = ySign(frames.R);
     var rightS = xSign(frames.S);
     var sketch = [
-      v2Side(frames.L, far.L, -topL, radius),
-      v2Side(frames.L, far.L, topL, radius),
-      v2Side(frames.L, near.L, topL, radius),
-      v2Side(frames.R, near.R, topR, radius),
-      v2Side(frames.R, far.R, topR, radius),
-      v2Side(frames.R, far.R, -topR, radius),
-      v2Side(frames.R, near.R, -topR, radius),
-      v2Side(frames.S, near.S, rightS, radius),
-      v2Side(frames.S, far.S, rightS, radius),
-      v2Side(frames.S, far.S, -rightS, radius),
-      v2Side(frames.S, near.S, -rightS, radius),
-      v2Side(frames.L, near.L, -topL, radius)
+      side("L", far.L, -topL),
+      side("L", far.L, topL),
+      side("L", near.L, topL),
+      side("R", near.R, topR),
+      side("R", far.R, topR),
+      side("R", far.R, -topR),
+      side("R", near.R, -topR),
+      side("S", near.S, rightS),
+      side("S", far.S, rightS),
+      side("S", far.S, -rightS),
+      side("S", near.S, -rightS),
+      side("L", near.L, -topL)
     ];
     var ids = sketch.map(function (_, i) { return "v" + i; });
     var outerAt = { 0: 1, 1: 1, 4: 1, 5: 1, 8: 1, 9: 1 };
@@ -2439,18 +2514,18 @@ input:focus-visible {
     });
     var shaped = filletPolygon(sketch, asks, ids);
     var anchors = [];
-    function pushPair(limb, role, frame, along, sign) {
-      var a = v2Side(frame, along, sign, radius);
-      var b = v2Side(frame, along, -sign, radius);
+    function pushPair(limb, role, along, sign) {
+      var a = side(limb, along, sign);
+      var b = side(limb, along, -sign);
       anchors.push({ limb: limb, role: role, x: a.x, y: a.y });
       anchors.push({ limb: limb, role: role, x: b.x, y: b.y });
     }
-    pushPair("L", "out", frames.L, far.L, topL);
-    pushPair("L", "in", frames.L, near.L, topL);
-    pushPair("R", "out", frames.R, far.R, topR);
-    pushPair("R", "in", frames.R, near.R, topR);
-    pushPair("S", "out", frames.S, far.S, rightS);
-    pushPair("S", "in", frames.S, near.S, rightS);
+    pushPair("L", "out", far.L, topL);
+    pushPair("L", "in", near.L, topL);
+    pushPair("R", "out", far.R, topR);
+    pushPair("R", "in", near.R, topR);
+    pushPair("S", "out", far.S, rightS);
+    pushPair("S", "in", near.S, rightS);
     var limbs = {
       L: { dir: frames.L.dir, near: near.L, far: far.L },
       R: { dir: frames.R.dir, near: near.R, far: far.R },
@@ -2476,9 +2551,9 @@ input:focus-visible {
       limbs: limbs,
       sketch: sketch,
       pairs: {
-        L: [v2Side(frames.L, near.L, topL, radius), v2Side(frames.L, near.L, -topL, radius)],
-        R: [v2Side(frames.R, near.R, topR, radius), v2Side(frames.R, near.R, -topR, radius)],
-        S: [v2Side(frames.S, near.S, rightS, radius), v2Side(frames.S, near.S, -rightS, radius)]
+        L: [side("L", near.L, topL), side("L", near.L, -topL)],
+        R: [side("R", near.R, topR), side("R", near.R, -topR)],
+        S: [side("S", near.S, rightS), side("S", near.S, -rightS)]
       }
     };
   }
@@ -2698,9 +2773,6 @@ input:focus-visible {
     };
   }
 
-  // 2.0 keeps the joint and the three skeleton axes. Each limb ends in
-  // two side anchors and a point on the axis. Sliding an anchor along
-  // that axis changes the width or pulls the end out to a point.
   function frameOfDir(dir) {
     return { dir: { x: dir.x, y: dir.y }, perp: { x: -dir.y, y: dir.x } };
   }
