@@ -1509,10 +1509,12 @@ input:focus-visible {
   var mode = "grid";
   var build = "1";
   var taper = { L: null, R: null, S: null };
-  var v2In = { arm: 0.62, stem: 0.62 };
+  var v2In = { arm: 0.61, stem: 0.61 };
+  var v2Base = null;
+  var v2Live = null;
+  var V2_PRESET = { arm: 45, length: 440, stem: 440, r1: 80 };
   var anchorDrag = null;
   var dragMoved = false;
-  var ANCHOR = "#7a3cff";
   var shapeOnly = false;
   var presetHold = null;
   var traceOutline = null;
@@ -2126,8 +2128,31 @@ input:focus-visible {
     });
   }
 
+  function captureShape() {
+    return {
+      arm: readNum("arm"),
+      length: readNum("length"),
+      stem: readNum("stem"),
+      r1: readNum("r1")
+    };
+  }
+
+  function writeShape(vals) {
+    ["arm", "length", "stem", "r1"].forEach(function (id) {
+      setField(id, vals[id]);
+    });
+  }
+
   function setBuild(next) {
-    build = next === "2" ? "2" : "1";
+    var going = next === "2" ? "2" : "1";
+    if (going === "2" && build !== "2") {
+      v2Base = captureShape();
+      writeShape(v2Live || V2_PRESET);
+    } else if (going === "1" && build === "2" && v2Base) {
+      v2Live = captureShape();
+      writeShape(v2Base);
+    }
+    build = going;
     document.getElementById("build-1").setAttribute("aria-pressed", build === "1" ? "true" : "false");
     document.getElementById("build-2").setAttribute("aria-pressed", build === "2" ? "true" : "false");
     document.querySelectorAll(".v2-only").forEach(function (node) { node.hidden = build !== "2"; });
@@ -3361,15 +3386,7 @@ input:focus-visible {
       if (layerOn("axarm")) ["L", "R"].forEach(function (key) { paintSkeleton(painter, g, key, sw, dash); });
       if (layerOn("axstem")) paintSkeleton(painter, g, "S", sw, dash);
     }
-    if (layerOn("jn")) {
-      painter.fill(circleCmds({ x: 0, y: 0 }, g.jointR), RED);
-      if (g.limbs) {
-        ["L", "R", "S"].forEach(function (key) {
-          var frame = frameOfDir(g.limbs[key].dir);
-          painter.line(atFrame(frame, 0, 0), atFrame(frame, g.jointR * 0.92, 0), INK, Math.max(sw, 0.8), null);
-        });
-      }
-    }
+    if (layerOn("jn")) painter.circle({ x: 0, y: 0 }, g.jointR, RED, sw * 1.05, [sw * 1.6, sw * 1.5]);
     if (layerOn("rd")) {
       (g.circles || []).forEach(function (circle) {
         painter.circle(circle.c, circle.r, ARC, sw * 0.9, [sw * 0.7, sw * 1.15]);
@@ -3381,18 +3398,18 @@ input:focus-visible {
         painter.line(grown[0], grown[1], EDGE, sw, null);
       }
     }
-    if (g.pairs) {
+    if (layerOn("gd") && g.pairs) {
       ["L", "R", "S"].forEach(function (key) {
         var pair = g.pairs[key];
-        if (pair) painter.line(pair[0], pair[1], "#c026ff", Math.max(sw * 1.2, 0.7), [sw * 2.4, sw * 1.8]);
+        if (pair) painter.line(pair[0], pair[1], INK, sw, dash);
       });
     }
     if (!shapeOnly) {
-      var r = Math.max(g.jointR * 0.34, 3.5);
+      var r = Math.max(g.jointR * 0.16, 3.2);
       (g.anchors || []).forEach(function (anchor) {
         var disk = circleCmds(anchor, r);
         painter.fill(disk, PAPER);
-        painter.stroke(disk, "#3cba3c", Math.max(sw * 1.6, 0.9));
+        painter.stroke(disk, INK, Math.max(sw * 1.35, 0.75));
       });
     }
   }
@@ -3401,7 +3418,7 @@ input:focus-visible {
     var limb = g.limbs[key];
     if (!limb) return;
     var frame = frameOfDir(limb.dir);
-    painter.line(atFrame(frame, -g.jointR * 0.15, 0), atFrame(frame, limb.far * 1.08, 0), AXIS, sw, dash);
+    painter.line(atFrame(frame, -g.jointR * 0.08, 0), atFrame(frame, limb.far * 1.42, 0), AXIS, sw, dash);
   }
 
   function arcCmds(seg) {
