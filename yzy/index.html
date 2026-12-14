@@ -1095,6 +1095,25 @@ input:focus-visible {
             <input id="r3-range" type="range" min="0" max="400" step="0.1" value="34.5" aria-label="End radii" disabled>
           </div>
           <p class="readout" id="joint-readout">JOINT 0</p>
+
+          <div class="param v2-only" data-param="arm-in" hidden>
+            <div class="field-row">
+              <label for="arm-in">ARM PAIR</label>
+              <span class="row-end">
+                <input id="arm-in" type="number" min="20" max="900" step="1" value="273" autocomplete="off">
+              </span>
+            </div>
+            <input id="arm-in-range" type="range" min="20" max="900" step="1" value="273" aria-label="Arm anchor pair">
+          </div>
+          <div class="param v2-only" data-param="stem-in" hidden>
+            <div class="field-row">
+              <label for="stem-in">STEM PAIR</label>
+              <span class="row-end">
+                <input id="stem-in" type="number" min="20" max="900" step="1" value="273" autocomplete="off">
+              </span>
+            </div>
+            <input id="stem-in-range" type="range" min="20" max="900" step="1" value="273" aria-label="Stem anchor pair">
+          </div>
         </div>
         <details class="param-fold">
           <summary>INDIVIDUAL PARAMETERS</summary>
@@ -1490,6 +1509,7 @@ input:focus-visible {
   var mode = "grid";
   var build = "1";
   var taper = { L: null, R: null, S: null };
+  var v2In = { arm: 0.62, stem: 0.62 };
   var anchorDrag = null;
   var dragMoved = false;
   var ANCHOR = "#7a3cff";
@@ -1632,6 +1652,22 @@ input:focus-visible {
       document.getElementById(id).value = event.target.value;
       if (id === "length") matchStem(readNum("length"));
       draw();
+    });
+  });
+
+  ["arm-in", "stem-in"].forEach(function (id) {
+    function apply(value) {
+      var far = id === "arm-in" ? readNum("length") : readNum("stem");
+      v2In[id === "arm-in" ? "arm" : "stem"] = clamp(value / Math.max(far, 1), 0.05, 0.98);
+      draw();
+    }
+    document.getElementById(id).addEventListener("input", function () {
+      document.getElementById(id + "-range").value = document.getElementById(id).value;
+      apply(parseFloat(document.getElementById(id).value));
+    });
+    document.getElementById(id + "-range").addEventListener("input", function (event) {
+      document.getElementById(id).value = event.target.value;
+      apply(parseFloat(event.target.value));
     });
   });
 
@@ -1904,36 +1940,46 @@ input:focus-visible {
     return best;
   }
 
-  function specFromPointer(limbKey, role, origin, point) {
+  function setField(id, value) {
+    var item = paramByKey(id);
+    var shown = format(value, item ? item.digits : 0);
+    var node = document.getElementById(id);
+    var range = document.getElementById(id + "-range");
+    if (node) node.value = shown;
+    if (range) {
+      fitRange(id + "-range", value);
+      range.value = shown;
+    }
+    last[id] = parseFloat(shown);
+  }
+
+  function moveAnchorUnit(limbKey, role, point) {
     var limb = lastGood && lastGood.limbs && lastGood.limbs[limbKey];
-    if (!limb) return origin;
+    if (!limb) return;
     var frame = frameOfDir(limb.dir);
-    var pr = projFrame(frame, point);
-    var along = clamp(pr.along, limb.root + 8, limb.cap * 1.7);
-    if (role === "tip") {
-      if (along >= origin.along) return { along: origin.along, half: origin.half, tip: along, sign: origin.sign };
-      var gap = Math.max(0, origin.tip - origin.along);
-      return { along: along, half: origin.half, tip: along + gap, sign: origin.sign };
+    var along = projFrame(frame, point).along;
+    var radius = Math.max(readNum("r1"), 1);
+    var far = limb.far;
+    var near = limb.near;
+    if (role === "out") {
+      along = clamp(along, near + 12, 1600);
+      if (limbKey === "S" && !locks.stem) setField("stem", along);
+      else {
+        setField("length", along);
+        if (locks.stem) matchStem(along);
+      }
+      return;
     }
-    var half = clamp(Math.abs(pr.across), 0, limb.cap);
-    var station = clamp(along, limb.root + 8, limb.cap * 1.55);
-    if (origin.tip > origin.along + 0.8) {
-      station = Math.min(station, origin.tip - 1);
-      return { along: station, half: half, tip: origin.tip, sign: origin.sign };
-    }
-    return { along: station, half: half, tip: station, sign: origin.sign };
+    along = clamp(along, Math.max(radius * 1.8, 16), far - 12);
+    if (limbKey === "S") v2In.stem = along / Math.max(far, 1);
+    else v2In.arm = along / Math.max(readNum("length"), 1);
   }
 
   stage.addEventListener("pointerdown", function (event) {
     if (event.button != null && event.button !== 0) return;
     var hit = hitAnchor(event);
     if (!hit || !lastGood.limbs || !lastGood.limbs[hit.limb]) return;
-    var limb = lastGood.limbs[hit.limb];
-    anchorDrag = {
-      limb: hit.limb,
-      role: hit.role,
-      origin: { along: limb.along, half: limb.half, tip: limb.tip, sign: limb.sign }
-    };
+    anchorDrag = { limb: hit.limb, role: hit.role };
     dragMoved = false;
     event.preventDefault();
     event.stopPropagation();
@@ -1947,7 +1993,7 @@ input:focus-visible {
     }
     var point = clientToGeom(event);
     if (!point) return;
-    taper[anchorDrag.limb] = specFromPointer(anchorDrag.limb, anchorDrag.role, anchorDrag.origin, point);
+    moveAnchorUnit(anchorDrag.limb, anchorDrag.role, point);
     dragMoved = true;
     stage.style.cursor = "grabbing";
     draw();
@@ -2084,6 +2130,7 @@ input:focus-visible {
     build = next === "2" ? "2" : "1";
     document.getElementById("build-1").setAttribute("aria-pressed", build === "1" ? "true" : "false");
     document.getElementById("build-2").setAttribute("aria-pressed", build === "2" ? "true" : "false");
+    document.querySelectorAll(".v2-only").forEach(function (node) { node.hidden = build !== "2"; });
     draw();
   }
 
@@ -2195,7 +2242,10 @@ input:focus-visible {
     enforceLocks();
     var p = params();
     var jointShown = p.length * Math.sin(p.spread * Math.PI / 180);
-    document.getElementById("joint-readout").textContent = "JOINT " + format(jointShown, 1);
+    document.getElementById("joint-readout").textContent = build === "2"
+      ? "THICKNESS " + format(Math.max(p.r1, 1) * 2, 1)
+      : "JOINT " + format(jointShown, 1);
+    syncV2Fields(p);
     fitRange("offset-range", p.offset);
     fitRange("cutoff-range", p.cutoff);
     var preview = geometry(p);
@@ -2284,10 +2334,135 @@ input:focus-visible {
     return { view: round(x) + " " + round(y) + " " + round(w) + " " + round(h), w: w, h: h, x: x, yTop: b.maxY + pad, minX: b.minX, minY: b.minY, maxX: b.maxX, maxY: b.maxY };
   }
 
+  // 2.0 is a constant-thickness Y. The center radius is the half-width of
+  // every limb. Each limb has two parallel anchor pairs: an inner pair
+  // and the end pair. A pair slides along its axis as one unit.
+  function v2Station(frac, far, radius) {
+    var lo = Math.max(radius * 1.8, 16);
+    var hi = Math.max(lo + 8, far - Math.max(radius, 10));
+    return clamp(frac * far, lo, hi);
+  }
+
+  function syncV2Fields(p) {
+    [["arm-in", v2Station(v2In.arm, p.length, Math.max(p.r1, 1)), p.length], ["stem-in", v2Station(v2In.stem, p.stem, Math.max(p.r1, 1)), p.stem]].forEach(function (item) {
+      var node = document.getElementById(item[0]);
+      var range = document.getElementById(item[0] + "-range");
+      if (!node || !range) return;
+      var shown = format(item[1], 0);
+      var hi = Math.max(item[2] - 8, 24);
+      node.max = String(hi);
+      range.max = String(hi);
+      if (document.activeElement !== node && document.activeElement !== range) {
+        node.value = shown;
+        range.value = shown;
+      }
+    });
+  }
+
+  function v2Side(frame, along, sign, radius) {
+    return atFrame(frame, along, sign * radius);
+  }
+
+  function v2Geometry(p) {
+    var radius = Math.max(p.r1, 1);
+    var arm = clamp(p.arm, 8, 80) * Math.PI / 180;
+    var frames = {
+      L: frameOfDir({ x: Math.cos(Math.PI - arm), y: Math.sin(Math.PI - arm) }),
+      R: frameOfDir({ x: Math.cos(arm), y: Math.sin(arm) }),
+      S: frameOfDir({ x: 0, y: -1 })
+    };
+    var far = { L: p.length, R: p.length, S: p.stem };
+    var near = {
+      L: v2Station(v2In.arm, p.length, radius),
+      R: v2Station(v2In.arm, p.length, radius),
+      S: v2Station(v2In.stem, p.stem, radius)
+    };
+    function ySign(frame) {
+      var up = v2Side(frame, 100, 1, radius);
+      var down = v2Side(frame, 100, -1, radius);
+      return up.y >= down.y ? 1 : -1;
+    }
+    function xSign(frame) {
+      var right = v2Side(frame, 100, 1, radius);
+      var left = v2Side(frame, 100, -1, radius);
+      return right.x >= left.x ? 1 : -1;
+    }
+    var topL = ySign(frames.L);
+    var topR = ySign(frames.R);
+    var rightS = xSign(frames.S);
+    var sketch = [
+      v2Side(frames.L, far.L, -topL, radius),
+      v2Side(frames.L, far.L, topL, radius),
+      v2Side(frames.L, near.L, topL, radius),
+      v2Side(frames.R, near.R, topR, radius),
+      v2Side(frames.R, far.R, topR, radius),
+      v2Side(frames.R, far.R, -topR, radius),
+      v2Side(frames.R, near.R, -topR, radius),
+      v2Side(frames.S, near.S, rightS, radius),
+      v2Side(frames.S, far.S, rightS, radius),
+      v2Side(frames.S, far.S, -rightS, radius),
+      v2Side(frames.S, near.S, -rightS, radius),
+      v2Side(frames.L, near.L, -topL, radius)
+    ];
+    var ids = sketch.map(function (_, i) { return "v" + i; });
+    var outerAt = { 0: 1, 1: 1, 4: 1, 5: 1, 8: 1, 9: 1 };
+    var innerAt = { 2: 1, 3: 1, 6: 1, 7: 1, 10: 1, 11: 1 };
+    var asks = ids.map(function (_, i) {
+      if (outerAt[i] && p.r3On && p.r3 > 0) return { r: p.r3, follow: false };
+      if (innerAt[i] && p.r2On && p.r2 > 0) return { r: p.r2, follow: false };
+      return { r: 0, follow: false };
+    });
+    var shaped = filletPolygon(sketch, asks, ids);
+    var anchors = [];
+    function pushPair(limb, role, frame, along, sign) {
+      var a = v2Side(frame, along, sign, radius);
+      var b = v2Side(frame, along, -sign, radius);
+      anchors.push({ limb: limb, role: role, x: a.x, y: a.y });
+      anchors.push({ limb: limb, role: role, x: b.x, y: b.y });
+    }
+    pushPair("L", "out", frames.L, far.L, topL);
+    pushPair("L", "in", frames.L, near.L, topL);
+    pushPair("R", "out", frames.R, far.R, topR);
+    pushPair("R", "in", frames.R, near.R, topR);
+    pushPair("S", "out", frames.S, far.S, rightS);
+    pushPair("S", "in", frames.S, near.S, rightS);
+    var limbs = {
+      L: { dir: frames.L.dir, near: near.L, far: far.L },
+      R: { dir: frames.R.dir, near: near.R, far: far.R },
+      S: { dir: frames.S.dir, near: near.S, far: far.S }
+    };
+    return {
+      poly: sketch,
+      edges: [],
+      cuts: [],
+      circles: shaped.circles,
+      offsetSegs: null,
+      cornerIds: ids,
+      arms: [],
+      stemAxis: { near: { x: 0, y: 0 }, far: { x: 0, y: -p.stem } },
+      crotch: { x: 0, y: 0 },
+      jointR: radius,
+      shape: shaped.cmds,
+      samples: shaped.samples,
+      guidePts: [],
+      length: p.length,
+      stem: p.stem,
+      anchors: anchors,
+      limbs: limbs,
+      sketch: sketch,
+      pairs: {
+        L: [v2Side(frames.L, near.L, topL, radius), v2Side(frames.L, near.L, -topL, radius)],
+        R: [v2Side(frames.R, near.R, topR, radius), v2Side(frames.R, near.R, -topR, radius)],
+        S: [v2Side(frames.S, near.S, rightS, radius), v2Side(frames.S, near.S, -rightS, radius)]
+      }
+    };
+  }
+
   // The six edge lines are the letter. Each edge passes through a tip
   // and sits `spread` degrees off that limb's centerline, so one circle
   // at the joint is tangent to the arm edges.
   function geometry(p) {
+    if (build === "2") return v2Geometry(p);
     var arm = clamp(p.arm, 8, 80) * Math.PI / 180;
     var spread = clamp(p.spread, 0.3, 70) * Math.PI / 180;
     if (spread >= arm - 0.01) return null;
@@ -2471,13 +2646,6 @@ input:focus-visible {
     }
     var anchors = [];
     var limbs = null;
-    if (build === "2") {
-      var tapered = taperEnds(poly, ids, src);
-      poly = tapered.poly;
-      ids = tapered.ids;
-      anchors = tapered.anchors;
-      limbs = tapered.limbs;
-    }
     var asks = ids.map(function (id) {
       return { r: cutoffRadius(id, p), follow: false };
     });
@@ -3188,39 +3356,43 @@ input:focus-visible {
   }
 
   function paintV2(painter, g, sw) {
+    var dash = [sw * 3.2, sw * 2.2];
+    if (g.limbs) {
+      if (layerOn("axarm")) ["L", "R"].forEach(function (key) { paintSkeleton(painter, g, key, sw, dash); });
+      if (layerOn("axstem")) paintSkeleton(painter, g, "S", sw, dash);
+    }
+    if (layerOn("jn")) {
+      painter.fill(circleCmds({ x: 0, y: 0 }, g.jointR), RED);
+      if (g.limbs) {
+        ["L", "R", "S"].forEach(function (key) {
+          var frame = frameOfDir(g.limbs[key].dir);
+          painter.line(atFrame(frame, 0, 0), atFrame(frame, g.jointR * 0.92, 0), INK, Math.max(sw, 0.8), null);
+        });
+      }
+    }
     if (layerOn("rd")) {
       (g.circles || []).forEach(function (circle) {
         painter.circle(circle.c, circle.r, ARC, sw * 0.9, [sw * 0.7, sw * 1.15]);
       });
     }
-    if (layerOn("jn")) painter.circle({ x: 0, y: 0 }, g.jointR, RED, sw * 1.05, [sw * 1.6, sw * 1.5]);
-    var dash = [sw * 3.2, sw * 2.2];
-    if (g.limbs) {
-      if (layerOn("axarm")) {
-        ["L", "R"].forEach(function (key) { paintSkeleton(painter, g, key, sw, dash); });
-      }
-      if (layerOn("axstem")) paintSkeleton(painter, g, "S", sw, dash);
-    }
     if (layerOn("gd") && g.sketch && g.sketch.length) {
       for (var i = 0; i < g.sketch.length; i++) {
-        var grown = extend(g.sketch[i], g.sketch[(i + 1) % g.sketch.length], 0.14);
+        var grown = extend(g.sketch[i], g.sketch[(i + 1) % g.sketch.length], 0.1);
         painter.line(grown[0], grown[1], EDGE, sw, null);
       }
-      (g.offsetSegs || []).forEach(function (seg) {
-        if (seg.k === "L") {
-          var projected = extend(seg.a, seg.b, 0.16);
-          painter.line(projected[0], projected[1], INK, sw, null);
-        } else {
-          painter.stroke(arcCmds(seg), INK, sw);
-        }
+    }
+    if (g.pairs) {
+      ["L", "R", "S"].forEach(function (key) {
+        var pair = g.pairs[key];
+        if (pair) painter.line(pair[0], pair[1], "#c026ff", Math.max(sw * 1.2, 0.7), [sw * 2.4, sw * 1.8]);
       });
     }
     if (!shapeOnly) {
-      var r = Math.max(g.length, g.stem) * 0.02;
+      var r = Math.max(g.jointR * 0.34, 3.5);
       (g.anchors || []).forEach(function (anchor) {
         var disk = circleCmds(anchor, r);
         painter.fill(disk, PAPER);
-        painter.stroke(disk, ANCHOR, Math.max(sw * 1.5, 0.8));
+        painter.stroke(disk, "#3cba3c", Math.max(sw * 1.6, 0.9));
       });
     }
   }
@@ -3229,8 +3401,7 @@ input:focus-visible {
     var limb = g.limbs[key];
     if (!limb) return;
     var frame = frameOfDir(limb.dir);
-    var far = Math.max(limb.tip, limb.along) * 1.14 + g.jointR * 0.35;
-    painter.line(atFrame(frame, -g.jointR * 0.85, 0), atFrame(frame, far, 0), AXIS, sw, dash);
+    painter.line(atFrame(frame, -g.jointR * 0.15, 0), atFrame(frame, limb.far * 1.08, 0), AXIS, sw, dash);
   }
 
   function arcCmds(seg) {
